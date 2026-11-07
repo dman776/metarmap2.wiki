@@ -31,6 +31,7 @@ A Raspberry Pi turns a wall map into a **live weather display**. An LED at each 
 ## Guides on this wiki
 
 - **[Features](Features)**: everything MetarMap2 does at a glance, with where each is set up. Detailed guides for each area are being added.
+- **[Visualizers](Visualizers)**: all 15, with every color and threshold, and auto-rotate.
 - **[Kokoro Setup](Kokoro-Setup)**: run a Kokoro speech server for the spoken weather and ATIS: with Docker, with uv, or in a Proxmox LXC container, including NVIDIA GPU passthrough.
 
 ## The pieces

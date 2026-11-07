@@ -18,7 +18,7 @@ One LED per airport shows its current weather, fetched from [aviationweather.gov
 - **Missing data**: an airport whose report lacks what the visualizer shows blinks red, or stays dark. Your choice.
 - **Locate**: a button next to each airport pulses its LED white, to find it on the map.
 
-Set up in **Config > Visualizers**. More: [README, Features](https://github.com/dman776/metarmap2#features) and [Settings](https://github.com/dman776/metarmap2#settings).
+Set up in **Config > Visualizers**. Every visualizer, with its colors and thresholds, is on the **[Visualizers](Visualizers)** page.
 
 ## Brightness and time of day
 
@@ -118,7 +118,7 @@ The spoken weather is for fun, not for flight planning.
 | Guide | |
 |---|---|
 | [Kokoro Setup](Kokoro-Setup) | Written: run a Kokoro speech server with Docker, uv, or a Proxmox LXC with GPU passthrough |
-| Visualizers | In progress: what each of the 15 shows, its colors and thresholds |
+| [Visualizers](Visualizers) | Written: what each of the 15 shows, its colors and thresholds, auto-rotate |
 | The web pages | In progress: Home, METARs, Map and Config, page by page |
 | LEDs, brightness and quiet hours | In progress |
 | The OLED screen | In progress |
