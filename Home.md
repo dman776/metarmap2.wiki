@@ -12,7 +12,7 @@ A Raspberry Pi turns a wall map into a **live weather display**. An LED at each 
 - **Time-of-day dimming and quiet hours**: the LEDs dim at sunset, go nearly dark at dusk, and can be switched off overnight.
 - **Remote controls**: a `/remote` page for a tablet in kiosk mode, a small touchscreen that sits beside the map, a Home Assistant integration, and an HTTP API for your own scripts.
 
-The README has the full list, with screenshots: [MetarMap2 on GitHub](https://github.com/dman776/metarmap2#readme).
+**[Features](Features)** has everything MetarMap2 does, area by area. The README has the same with screenshots: [MetarMap2 on GitHub](https://github.com/dman776/metarmap2#readme).
 
 ## Where to start
 
@@ -30,6 +30,7 @@ The README has the full list, with screenshots: [MetarMap2 on GitHub](https://gi
 
 ## Guides on this wiki
 
+- **[Features](Features)**: everything MetarMap2 does at a glance, with where each is set up. Detailed guides for each area are being added.
 - **[Kokoro Setup](Kokoro-Setup)**: run a Kokoro speech server for the spoken weather and ATIS: with Docker, with uv, or in a Proxmox LXC container, including NVIDIA GPU passthrough.
 
 ## The pieces
