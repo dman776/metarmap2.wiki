@@ -19,21 +19,6 @@ The Chart is the center. The Raspberry Pi runs the MetarMap2 software, fetches t
 - **Copilot** is a separate device with its own firmware. It talks to the Chart over your network.
 - **Home Assistant** and the **HTTP API** let other software control the Chart. Web, the Cockpit and the Copilot all use the same API.
 
-## Wording
-
-The pages here follow a few rules, so the names stay clear:
-
-| Say | Not |
-|---|---|
-| **the Chart** (capitalized) for the device on the wall | the map, the board, the unit (the *Map page* of Web is a different thing: a live copy of the Chart) |
-| **pixel** for the light at an airport | LED |
-| **LED** only for the hardware: the strip, its wiring, its data pin | LED for what an airport shows |
-| The full name (MetarMap2 Copilot) in titles and on first mention, the short name (Copilot) after | MetarMap2 Copilot over and over |
-| **MetarMap2 Micro, the OLED screen** on first mention, then **Micro** | the OLED |
-| **Cockpit** for the `/remote` page | the remote page, the remote |
-| **Copilot** for the touchscreen | the touchscreen remote |
-| **Web map** for the Config tab that sets the Map page | Virtual map (its old name) |
-
 Only the names changed. Web addresses (`/remote`), setting names in `config.json` and API fields are the same as before.
 
 Config has five tabs: **Physical display**, **Visualizers**, **Airports**, **Web map** and **System**.

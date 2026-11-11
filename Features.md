@@ -124,7 +124,7 @@ The spoken weather is for fun, not for flight planning.
 
 | Guide | |
 |---|---|
-| [Product names](Product-Names) | Written: the Chart, Micro, Web, the Cockpit and Copilot, and the wording used here |
+| [Product names](Product-Names) | Written: the Chart, Micro, Web, the Cockpit and Copilot |
 | [Kokoro Setup](Kokoro-Setup) | Written: run a Kokoro speech server with Docker, uv, or a Proxmox LXC with GPU passthrough |
 | [Visualizers](Visualizers) | Written: what each of the 17 shows, its colors and thresholds, auto-rotate |
 | [Config Reference](Config-Reference) | Written: every setting on the five Config tabs |
