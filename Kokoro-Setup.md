@@ -1,10 +1,10 @@
 # Setting up Kokoro for spoken weather
 
-MetarMap2 can read an airport's METAR (AWOS) and its real ATIS aloud. The map is a small Raspberry Pi, so it doesn't make the speech itself: it sends the words to a **speech server** on another computer and plays back the audio it gets.
+MetarMap2 can read an airport's METAR (AWOS) and its real ATIS aloud. The Chart is a small Raspberry Pi, so it doesn't make the speech itself: it sends the words to a **speech server** on another computer and plays back the audio it gets.
 
 [Kokoro](https://github.com/remsky/Kokoro-FastAPI) (Kokoro-FastAPI) is one of the two servers MetarMap2 can use. It's free and open source (Apache 2.0), natural sounding, and runs on your own hardware: a spare PC, a NAS, a Mac, or a Proxmox box. (The other option is Piper in Home Assistant; see *Spoken weather* in the README.)
 
-This page gets a Kokoro server running three ways, then connects the map to it:
+This page gets a Kokoro server running three ways, then connects the Chart to it:
 
 1. [Docker](#1-docker): the quickest
 2. [uv, no Docker](#2-native-install-with-uv): a plain install on Linux or macOS
@@ -14,8 +14,8 @@ Then: [connect MetarMap2](#5-connect-metarmap2), [test it](#6-test-it) and [trou
 
 ## Before you start
 
-- **CPU or GPU?** Kokoro runs fine on a CPU, just slower. A GPU makes it much faster, which matters most for ATIS (a minute of speech). For a sense of scale: on the author's Kokoro server, a 73-second ATIS took about 26 seconds to generate the first time. After that the map keeps the audio, so playing it again is instant, until the text changes.
-- **Where it runs:** any computer on the same network as the map. Give it a fixed address (a static IP or a DHCP reservation), because you'll type that address into the map.
+- **CPU or GPU?** Kokoro runs fine on a CPU, just slower. A GPU makes it much faster, which matters most for ATIS (a minute of speech). For a sense of scale: on the author's Kokoro server, a 73-second ATIS took about 26 seconds to generate the first time. After that the Chart keeps the audio, so playing it again is instant, until the text changes.
+- **Where it runs:** any computer on the same network as the Chart. Give it a fixed address (a static IP or a DHCP reservation), because you'll type that address into the Chart.
 - **Port:** Kokoro listens on **8880**.
 - **Security:** Kokoro-FastAPI has no login unless you set one, and MetarMap2 doesn't send a key. Keep it on your home network; don't expose port 8880 to the internet.
 
@@ -198,7 +198,7 @@ In the Proxmox web UI:
    - *Template:* the Debian one.
    - *Disk:* **20 GB** leaves plenty of room (the Python packages, which include PyTorch, and the model take several GB; Docker images take more).
    - *CPU:* **4 cores**. *Memory:* **4 GB** (8 GB if you use Docker).
-   - *Network:* a bridge, with a **static IP** or a DHCP reservation. This is the address you'll give the map.
+   - *Network:* a bridge, with a **static IP** or a DHCP reservation. This is the address you'll give the Chart.
 3. Don't start it yet if you plan to add the GPU (next section); otherwise start it.
 
 If you'll use Docker inside the container, turn on nesting (the container's *Options > Features*, or on the host):
@@ -390,7 +390,7 @@ To confirm the GPU is working, watch `nvidia-smi` **on the host** while you play
 
 ## 5. Connect MetarMap2
 
-On the map: **Config > System > Spoken weather**.
+On the Chart: **Config > System > Spoken weather**.
 
 1. Turn on **Enable speech**.
 2. **Speech server:** choose **Kokoro**.
@@ -401,7 +401,7 @@ On the map: **Config > System > Spoken weather**.
 
 For airports with a digital ATIS, also turn on **Spoken ATIS**; see *Spoken ATIS* in the README.
 
-The first time you play an airport, the map waits for Kokoro to make the audio: an AWOS is short, and an ATIS (a minute or more of speech) takes longer, about half a minute on the author's server. The map allows up to **2 minutes**. After that the audio is kept until the text changes.
+The first time you play an airport, the Chart waits for Kokoro to make the audio: an AWOS is short, and an ATIS (a minute or more of speech) takes longer, about half a minute on the author's server. The map allows up to **2 minutes**. After that the audio is kept until the text changes.
 
 ---
 
@@ -422,7 +422,7 @@ curl http://192.168.0.164:8880/v1/audio/speech \
 
 Open `test.wav`. Kokoro also has a web page to try voices at `http://<server>:8880/web` and API docs at `http://<server>:8880/docs`.
 
-Then check the map can reach it (run on the Pi, or from any computer on the same network): `curl http://<server>:8880/v1/audio/voices`.
+Then check the Chart can reach it (run on the Pi, or from any computer on the same network): `curl http://<server>:8880/v1/audio/voices`.
 
 ---
 
@@ -437,7 +437,7 @@ Then check the map can reach it (run on the Pi, or from any computer on the same
 | It runs but is slow with a GPU | Check the GPU is used: `nvidia-smi` on the machine running Kokoro while it speaks. If not, you're on the CPU image/script, or the container lost the GPU (`nvidia-smi` inside it fails). |
 | `nvidia-smi` in the Proxmox container fails | Driver versions differ between host and container; `/dev/nvidia*` is missing on the host; or the container wasn't restarted after adding the devices. Compare `nvidia-smi` on both. |
 | `docker run --gpus all` errors in an LXC | The container needs `nesting=1,keyctl=1`, the NVIDIA Container Toolkit configured for Docker, and `no-cgroups = true` in `/etc/nvidia-container-runtime/config.toml`. |
-| A voice sounds wrong, or says an ATIS word oddly | Change the voice or speed in Config. For an ATIS word the map says badly, use the map's **Pronunciation** page (Config > System > Spoken weather). |
+| A voice sounds wrong, or says an ATIS word oddly | Change the voice or speed in Config. For an ATIS word the Chart says badly, use the Chart's **Pronunciation** page (Config > System > Spoken weather). |
 
 ## See also
 

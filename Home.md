@@ -1,56 +1,63 @@
 # MetarMap2
 
-A Raspberry Pi turns a wall map into a **live weather display**. An LED at each airport shows its current conditions from [aviationweather.gov](https://aviationweather.gov): green for VFR, blue for MVFR, red for IFR, purple for LIFR. An optional small OLED screen cycles through the details of the airports you pick, and a web page on your phone sets everything up.
+A Raspberry Pi turns a wall map into a **live weather display**. A pixel at each airport shows its current conditions from [aviationweather.gov](https://aviationweather.gov): green for VFR, blue for MVFR, red for IFR, purple for LIFR. MetarMap2 Micro, the OLED screen, is optional: it cycles through the details of the airports you pick, or shows the visualizer. A web page on your phone sets everything up.
 
-![A MetarMap2 on a wall: an FAA sectional chart with an LED at each airport](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/physical_map.jpg)
+MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, Web, the Cockpit and Copilot. See [Product names](Product-Names).
+
+![A MetarMap2 Chart on a wall: an FAA sectional chart with a pixel at each airport](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/physical_map.jpg)
 
 ## What it does
 
-- **Visualizers**: show flight category, wind, gusts, wind direction, temperature, pressure, precipitation, visibility, density altitude, ceiling, dewpoint spread, AIRMETs and SIGMETs, or TFRs on the LEDs. Switch between them on the web page, or let the map rotate through them.
-- **A web UI**: current conditions, a METAR list, and a live map that mirrors the LEDs, with an airport's weather in plain English, its raw METAR, or the METAR decoded line by line. Optional live aircraft traffic around your airports.
+- **Visualizers**: show flight category, wind, gusts, wind direction, temperature, pressure, precipitation, visibility, density altitude, ceiling, dewpoint spread, AIRMETs and SIGMETs, or TFRs on the pixels. Flight Category Forecast and Precipitation Forecast step every airport through now and the forecast 3, 6 and 12 hours ahead. Switch between them on the web page, or let the Chart rotate through them.
+- **MetarMap2 Web**: current conditions, a METAR list, and a live map that mirrors the Chart and the Micro, with an airport's weather in plain English, its raw METAR, or the METAR decoded line by line. Optional live aircraft traffic around your airports.
 - **Spoken weather**: read an airport's METAR aloud, or its real ATIS where it publishes one, using a speech server you run yourself (see [Kokoro Setup](Kokoro-Setup)).
-- **Time-of-day dimming and quiet hours**: the LEDs dim at sunset, go nearly dark at dusk, and can be switched off overnight.
-- **Remote controls**: a `/remote` page for a tablet in kiosk mode, a small touchscreen that sits beside the map, a Home Assistant integration, and an HTTP API for your own scripts.
+- **Time-of-day dimming and quiet hours**: the pixels dim at sunset, go nearly dark at dusk, and can be switched off overnight.
+- **Cockpit and Copilot**: the Cockpit is a page for a tablet in kiosk mode, and MetarMap2 Copilot is a small touchscreen that sits beside the Chart. There is also a Home Assistant integration, and an HTTP API for your own scripts.
 
-**[Features](Features)** has everything MetarMap2 does, area by area. The README has the same with screenshots: [MetarMap2 on GitHub](https://github.com/dman776/metarmap2#readme).
+**[Features](Features)** has everything MetarMap2 does, area by area. [Product names](Product-Names) explains the five pieces. The README has the same with screenshots: [MetarMap2 on GitHub](https://github.com/dman776/metarmap2#readme).
 
 ## Where to start
 
 | I want to... | Go to |
 |---|---|
 | See it work first, with no hardware | [Try it on your computer](https://github.com/dman776/metarmap2#try-it-on-your-computer): runs on a Mac or Linux machine with live METARs, in a few commands |
-| Build one | [What you need](https://github.com/dman776/metarmap2#what-you-need) (a Raspberry Pi, a string of NeoPixel LEDs, a map), then [Install](https://github.com/dman776/metarmap2#install) |
+| Build one | [What you need](https://github.com/dman776/metarmap2#what-you-need) (a Raspberry Pi, a strip of NeoPixel LEDs, a map), then [Install](https://github.com/dman776/metarmap2#install) |
 | Set up my airports | [Setting up your airports](https://github.com/dman776/metarmap2#setting-up-your-airports) |
-| Change a setting | [Settings](https://github.com/dman776/metarmap2#settings) |
-| Update my map | [Updating](https://github.com/dman776/metarmap2#updating), or the Update button on the map's Home page |
+| Change a setting | [Config Reference](Config-Reference) here, or [Settings](https://github.com/dman776/metarmap2#settings) in the README |
+| Update my Chart | [Updating](https://github.com/dman776/metarmap2#updating), or the Update button on Web's Home page |
 | Hear METARs and ATIS read aloud | [Kokoro Setup](Kokoro-Setup) here, then [Spoken weather](https://github.com/dman776/metarmap2#spoken-weather) and [Spoken ATIS](https://github.com/dman776/metarmap2#spoken-atis) |
-| Use Home Assistant, the touchscreen remote, or the API | [Web API, Home Assistant and the touchscreen remote](https://github.com/dman776/metarmap2#web-api-home-assistant-and-the-touchscreen-remote), and [API.md](https://github.com/dman776/metarmap2/blob/master/API.md) |
+| Use a tablet or a touchscreen beside the Chart | [Cockpit and Copilot](Cockpit-and-Copilot) |
+| Use Home Assistant or the API | [Home Assistant and API](Home-Assistant-and-API), then [Web API, Home Assistant and MetarMap2 Copilot](https://github.com/dman776/metarmap2#web-api-home-assistant-and-metarmap2-copilot) and [API.md](https://github.com/dman776/metarmap2/blob/master/API.md) |
 | Fix something that isn't working | [Troubleshooting](https://github.com/dman776/metarmap2#troubleshooting) |
 | Work on the code | [Development](https://github.com/dman776/metarmap2#development) |
 
 ## Guides on this wiki
 
-- **[Features](Features)**: everything MetarMap2 does at a glance, with where each is set up. Detailed guides for each area are being added.
-- **[Visualizers](Visualizers)**: all 15, with every color and threshold, and auto-rotate.
+- **[Product names](Product-Names)**: the Chart, Micro, Web, the Cockpit and Copilot, and how they fit together.
+- **[Features](Features)**: everything MetarMap2 does at a glance, with where each is set up.
+- **[Visualizers](Visualizers)**: all 17, with every color and threshold, and auto-rotate.
+- **[Config Reference](Config-Reference)**: every setting on the five Config tabs.
+- **[Cockpit and Copilot](Cockpit-and-Copilot)**: the tablet page and the touchscreen beside the Chart.
+- **[Home Assistant and API](Home-Assistant-and-API)**: control the Chart from Home Assistant or your own scripts.
 - **[Kokoro Setup](Kokoro-Setup)**: run a Kokoro speech server for the spoken weather and ATIS: with Docker, with uv, or in a Proxmox LXC container, including NVIDIA GPU passthrough.
 
 ## The pieces
 
 | Project | What it is |
 |---|---|
-| [metarmap2](https://github.com/dman776/metarmap2) | The map itself: runs on the Raspberry Pi, drives the LEDs and the OLED, and serves the web UI and API |
-| [metarmap2_ha](https://github.com/dman776/metarmap2_ha) | A Home Assistant integration that adds the map to Home Assistant |
-| [metarmap2_remote](https://github.com/dman776/metarmap2_remote) | Firmware for a 2.8" ESP32-S3 touchscreen that sits beside the map and works like the `/remote` page: pick a visualizer, locate an airport, hear its AWOS or ATIS |
+| [metarmap2](https://github.com/dman776/metarmap2) | The Chart itself: runs on the Raspberry Pi, drives the LEDs and the Micro, and serves Web, the Cockpit and the API |
+| [metarmap2_ha](https://github.com/dman776/metarmap2_ha) | A Home Assistant integration that adds the Chart to Home Assistant |
+| [metarmap2_remote](https://github.com/dman776/metarmap2_remote) | The firmware for MetarMap2 Copilot, a 2.8" ESP32-S3 touchscreen that sits beside the Chart and works like the Cockpit: pick a visualizer, locate an airport, hear its AWOS or ATIS |
 
 ## Versions
 
-Releases are named by the date they're made: `v26.11.07` is November 7, 2026, and a second release the same day is `v26.11.07.1`. The [newest release](https://github.com/dman776/metarmap2/releases/latest) is the one the installer uses, and the map shows its own version in the page header and offers updates from its Home page. What changed in each is in [CHANGELIST.md](https://github.com/dman776/metarmap2/blob/master/CHANGELIST.md).
+Releases are named by the date they're made: `v26.11.07` is November 7, 2026, and a second release the same day is `v26.11.07.1`. The [newest release](https://github.com/dman776/metarmap2/releases/latest) is the one the installer uses, and the Chart shows its own version in the page header and offers updates from Web's Home page. What changed in each is in [CHANGELIST.md](https://github.com/dman776/metarmap2/blob/master/CHANGELIST.md).
 
 ## Getting help
 
-- Start with [Troubleshooting](https://github.com/dman776/metarmap2#troubleshooting) in the README: it covers a map that isn't running, LEDs that stay dark or show the wrong colors, a blank OLED screen, and an airport whose LED is off.
+- Start with [Troubleshooting](https://github.com/dman776/metarmap2#troubleshooting) in the README: it covers a Chart that isn't running, LEDs that stay dark or show the wrong colors, a blank Micro, and an airport whose pixel is off.
 - Ask a question or show off your map in [Discussions](https://github.com/dman776/metarmap2/discussions).
-- Report a bug or ask for a feature in [Issues](https://github.com/dman776/metarmap2/issues). It helps to include the version (shown in the web page's header) and any `WARNING` or `ERROR` lines from `metarmap.log` in the `metarmap2` folder on the Pi.
+- Report a bug or ask for a feature in [Issues](https://github.com/dman776/metarmap2/issues). It helps to include the version (shown in the web page's header) and any `WARNING` or `ERROR` lines from `metarmap.log` in the `metarmap2` folder on the Pi. Say which piece you mean (the Chart, Web, the Cockpit, Copilot).
 
 ## Credits and license
 

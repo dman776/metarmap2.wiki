@@ -1,0 +1,164 @@
+# Home Assistant and the HTTP API
+
+Two ways to control the Chart (the physical map) from something other than a browser: the **MetarMap2 integration for Home Assistant**, and the Chart's plain **HTTP API** for your own scripts. Both talk to the same web server that runs the Web (the main web UI).
+
+New to the names used here? See [Product names](Product-Names). For what the visualizers and settings do, see [Features](Features) and the [Config reference](Config-Reference). For the touchscreen remote and the iPad remote page, see [Cockpit and Copilot](Cockpit-and-Copilot).
+
+---
+
+## Part 1: Home Assistant
+
+The integration is called **MetarMap2**. It lives in its own repository, [dman776/metarmap2_ha](https://github.com/dman776/metarmap2_ha), and has releases with date-based versions (`YY.MM.DD`, like MetarMap2 itself). The current one is v26.11.10.
+
+### What you need first
+
+The Chart must run a MetarMap2 version that has the read-only `GET /api/status` endpoint. If yours is older, update it: press **Update** on the Web Home page (or **Config > System > Software**), then restart.
+
+### Install with HACS
+
+1. In HACS, open **Integrations**, then the three-dot menu, then **Custom repositories**.
+2. Add `https://github.com/dman776/metarmap2_ha` with the category **Integration**.
+3. Install **MetarMap2**, then restart Home Assistant.
+
+### Install by hand
+
+Copy the `custom_components/metarmap` folder from the repository into your Home Assistant `config/custom_components/` folder, then restart Home Assistant.
+
+### Add the integration
+
+Go to **Settings > Devices & services > Add integration > MetarMap2** and fill in:
+
+| Field | Default | Notes |
+|---|---|---|
+| Host | | The IP address or hostname of the Chart's Pi |
+| Port | `80` | `web_server.port` in `config.json` |
+| Username | `metar` | The Web login: **Config > System > Access** on the Chart |
+| Password | `map` | The password for that same login |
+
+Home Assistant then asks the Chart for its state every 30 seconds.
+
+### What you get
+
+The device is named **MetarMap2** (model "MetarMap2 Chart").
+
+**Important about entity IDs:** because of that name, a new install gets IDs like `light.metarmap2_leds`. Installs made before v26.11.10 keep their old `metarmap_` IDs, for example `light.metarmap_leds`. If you installed earlier, use your own IDs wherever this page says `metarmap2_`.
+
+| Entity | Kind | What it does |
+|---|---|---|
+| LEDs | light | The Chart's strip. Brightness only (colors belong to the visualizer). Turning it off sets brightness to 0 |
+| Visualizer | select | Pick the running visualizer. Has attributes `exclusive`, and `description` and `legend` on Chart software 2.1 or later |
+| Default visualizer | select | The saved startup visualizer |
+| Next / Previous visualizer | buttons | Step through the visualizers |
+| Fetch METARs | button | Fetch the weather now |
+| Restart | button | Restart the Chart (needs the login) |
+| Update software | button, disabled by default | Update the Chart; press Restart afterwards |
+| OLED screen | switch | Turn the Micro on or off right now. Not saved: it comes back on when the Chart restarts. Unavailable while the OLED screen is switched off in Config |
+| Lightning animation, Highlight active airport, OLED screen enabled, Auto-rotate visualizers, Test pattern on startup | switches | Saved settings |
+| Display delay, Auto-rotate delay, Daytime / Dawn-dusk / Night brightness | numbers | Saved settings |
+| VFR / MVFR / IFR / LIFR airports | sensors | How many airports are in each flight category |
+| Last METAR fetch, Missing stations | diagnostic sensors | |
+| Dawn / Sunrise / Sunset / Dusk | diagnostic sensors, disabled by default | The Chart's dimming schedule |
+| One sensor per airport, e.g. `sensor.metarmap2_kiah` | sensors, disabled by default | State is the flight category; the raw METAR, wind, visibility, temperature and name are attributes. An airport on more than one pixel still has one sensor, and `pixels` lists them |
+
+Notes:
+
+- Auto-rotate settings only take effect after the Chart restarts.
+- Brightness set from the LEDs light is not saved, and the Chart's own schedule overrides it at dawn, sunrise, sunset and dusk. To change what each time of day uses, set the Daytime, Dawn-dusk and Night numbers; the Chart loads new levels at midnight or on restart.
+- The per-airport sensors are off until you enable them (**Settings > Devices & services > MetarMap2 > entities**).
+
+### Service: `metarmap.locate`
+
+Pulses one airport's pixel so you can find it on the Chart. Choose the airport by ICAO code (or by pixel number with `pixel:` instead):
+
+```yaml
+action: metarmap.locate
+target:
+  entity_id: light.metarmap2_leds
+data:
+  airport: KIAH
+```
+
+The Chart ignores this while an exclusive visualizer (Rainbow or Chase) is running.
+
+### Dashboard example: show the legend
+
+On Chart software 2.1 or later, the Visualizer select carries a `description` and a `legend` (label, detail, colors, effect). This Markdown card lists them:
+
+```yaml
+type: markdown
+content: >
+  **{{ states('select.metarmap2_visualizer') }}**:
+  {{ state_attr('select.metarmap2_visualizer', 'description') }}
+
+  {% for item in state_attr('select.metarmap2_visualizer', 'legend') or [] %}
+  - <font color="{{ item.colors[0] if item.colors else 'gray' }}">●</font> **{{ item.label }}**: {{ item.detail }}
+  {% endfor %}
+```
+
+---
+
+## Part 2: The HTTP API
+
+The Chart's web server answers plain `GET` requests, so you can drive it from `curl`, a shell script, Node-RED, a cron job and so on. Replace `metarmap.local` below with your Chart's address (add `:port` if it isn't port 80).
+
+The full contract (every field and endpoint) is in [API.md on GitHub](https://github.com/dman776/metarmap2/blob/master/API.md). This is the short tour.
+
+### Reading the Chart (no login)
+
+| Endpoint | What you get |
+|---|---|
+| `/api/status` | JSON snapshot: software version, brightness, the running visualizer (with its legend), the list of all visualizers, saved config values, and every airport with its flight category and METAR details. This is what Home Assistant uses |
+| `/api/live` | JSON of what the Chart is doing right now (the Map page polls it every second) |
+
+`/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`. Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
+
+```sh
+curl http://metarmap.local/api/status
+```
+
+With `jq`, to see each airport's flight category:
+
+```sh
+curl -s http://metarmap.local/api/status | jq -r '.airports[] | "\(.code) \(.flightCategory)"'
+```
+
+### Controlling the Chart (no login)
+
+These take effect immediately but are **not saved**: a restart forgets them. (Auto-rotate on/off is the exception; it is saved.)
+
+| Endpoint | What it does |
+|---|---|
+| `/brightness/<0.0-1.0>` | Set pixel brightness. The dimming schedule overrides it at the next dawn, sunrise, sunset or dusk |
+| `/visualizer/<id>` | Switch visualizer by id (for example `wind_direction`) or by number |
+| `/visualizer/next`, `/visualizer/previous` | Step through the visualizers |
+| `/visualizer/auto_rotate/on`, `/visualizer/auto_rotate/off` | Auto-rotate |
+| `/display/on`, `/display/off` | Turn the Micro on or off |
+| `/locate/<pixel>` | Pulse one pixel white (ignored by Rainbow and Chase) |
+| `/fetch` | Fetch METARs now. The request waits until done, up to about 30 seconds |
+
+These return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.
+
+```sh
+curl http://metarmap.local/brightness/0.25
+curl http://metarmap.local/visualizer/wind
+curl http://metarmap.local/locate/5
+```
+
+### Changing saved settings (login needed)
+
+`/config/edit/<key>/<value>` saves one setting to `config.json`. The key is the dotted name from the [Config reference](Config-Reference). Send booleans as `true` or `false`, numbers as-is, and URL-encode text. A setting that does not exist, or a value of the wrong type, comes back as a 400 with the reason.
+
+```sh
+curl -u metar:map http://metarmap.local/config/edit/lightning.animation/true
+curl -u metar:map http://metarmap.local/config/edit/display_screen.delay/5
+```
+
+### The login
+
+Endpoints marked **auth** in API.md use HTTP Basic authentication with the same Web login as the browser (**Config > System > Access**; defaults `metar` / `map`, which you should change). That covers `/config/edit/...`, the other `/config/...` pages, `/update`, `/update/check` and `/restart`. Pass it to curl with `-u`:
+
+```sh
+curl -u metar:map http://metarmap.local/restart
+```
+
+Keep the username lowercase in `config.json`: the Chart compares it ignoring the case the client sends. Basic authentication sends the password with every request, so keep the Chart on a network you trust.

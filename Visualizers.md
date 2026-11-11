@@ -1,8 +1,8 @@
 # Visualizers
 
-A **visualizer** is a way of showing the weather on the LEDs. MetarMap2 has 15. One is on at a time: the LEDs show it, the Map page mirrors it, and the legend on every page explains its colors. Switch between them whenever you like, or let the map rotate through them.
+A **visualizer** is a way of showing the weather on the Chart's pixels (the light at each airport). MetarMap2 has 17: 15 weather visualizers and 2 patterns. One is on at a time: the pixels show it, the Web's Map page mirrors it, and the legend on every page explains its colors. Switch between them whenever you like, or let the Chart rotate through them.
 
-This page lists them all, with every color and threshold. For where the settings are, see [Features](Features).
+This page lists them all, with every color and threshold. For where the settings are, see [Features](Features) and the [Config reference](Config-Reference); for what Chart, Micro, Web, Cockpit and Copilot mean, see [Product names](Product-Names).
 
 ## At a glance
 
@@ -21,21 +21,26 @@ This page lists them all, with every color and threshold. For where the settings
 | 10 | [Dewpoint Spread](#dewpoint-spread) | Fog risk | `dewpoint_spread` |
 | 11 | [Advisories](#advisories) | The AIRMET or SIGMET over each airport | `advisories` |
 | 12 | [TFR](#tfr) | Temporary flight restrictions in or near each airport | `tfr` |
-| 13 | [Rainbow](#rainbow) | A rainbow across the whole strip | `rainbow` |
-| 14 | [Chase](#chase) | One LED at a time along the strip | `chase` |
+| 13 | [Flight Category Forecast](#flight-category-forecast) | The flight category now, then as the TAF forecasts it 3, 6 and 12 hours ahead | `flight_category_forecast` |
+| 14 | [Precipitation Forecast](#precipitation-forecast) | The weather now, then as the TAF forecasts it 3, 6 and 12 hours ahead | `precipitation_forecast` |
+| 15 | [Rainbow](#rainbow) | A rainbow across the whole strip | `rainbow` |
+| 16 | [Chase](#chase) | One pixel at a time along the strip | `chase` |
 
-The number and the id are what the [API](https://github.com/dman776/metarmap2/blob/master/API.md) and Home Assistant use. The id never changes; the number moves if a visualizer is added before it.
+The number and the id are what the [API](https://github.com/dman776/metarmap2/blob/master/API.md) and Home Assistant use. The id never changes; the number moves if a visualizer is added before it (the two forecast visualizers moved Rainbow from 13 to 15 and Chase from 14 to 16), so scripts should use the id.
 
 ## Choosing one
 
-- **On the map's pages:** the Home page's visualizer picker, or the **Visualizer** tab of the `/remote` page.
-- **On the touchscreen remote:** a chip for each visualizer on its Visualizer tab.
+- **On the Web:** the Home page's visualizer picker.
+- **On the Cockpit** (the kiosk page at `/remote`): its **Visualizer** tab.
+- **On the Copilot** (the ESP32 touchscreen): a chip for each visualizer on its Pixels screen.
+
+More on the last two in [Cockpit and Copilot](Cockpit-and-Copilot).
 - **From a script:** `http://metarmap.local/visualizer/wind`, with the id or the number. `next` and `previous` step through them.
 - **At startup:** the one set in **Config > Visualizers** (Flight Category to start with).
 
 ### Auto-rotate
 
-Auto-rotate moves to the next visualizer on a timer. Set it in **Config > Visualizers**:
+Auto-rotate moves to the next visualizer on a timer. Set it in the **Global** card of **Config > Visualizers**:
 
 - **On or off**: off to start with.
 - **Delay**: 10 to 600 seconds on each (60 to start with). One you pick by hand gets the whole delay before the rotation moves on.
@@ -46,20 +51,27 @@ Rainbow and Chase are never part of the rotation.
 
 ### The legend
 
-Every page that shows a visualizer has its legend: each color and what it means. **Only show legend items in use** (off to start with, in **Config > Visualizers**) trims it to what the LEDs are showing right now, such as just VFR and MVFR.
+Every page that shows a visualizer has its legend: each color and what it means. **Only show legend items in use** (off to start with, in **Config > Visualizers**) trims it to what the pixels are showing right now, such as just VFR and MVFR.
+
+For the two forecast visualizers, the legend on the Map page, Home and the Cockpit also lists the steps (Now, +3h, +6h, +12h) with the one the pixels are on lit; see [What the forecast visualizers share](#what-the-forecast-visualizers-share).
+
+### On the Micro
+
+The Micro (the small OLED screen) normally shows each airport in turn. Set **Micro shows** to **Visualizer** (in **Config > Physical display**, the **Micro** section) and it shows the visualizer instead: its short name on the top (yellow) rows and its icon below, redrawn as soon as the visualizer changes (from the buttons, auto-rotate or Home Assistant). In this mode no pixel pulses for the airport on screen; quiet hours still blank it. With a forecast visualizer on, the title is the step instead (`FC +3h`, `PF +6h`). The Map page's copy of the Micro does the same.
 
 ## What every weather visualizer shares
 
-The first 13 give each airport's LED its own look from its METAR. They share these behaviors:
+The first 15 give each airport's pixel its own look from its report. They share these behaviors:
 
 - **Missing data**: an airport whose report lacks what the visualizer shows (no wind in the Wind visualizer, say) blinks **red**, slowly (a 2-second cycle). Turn **Missing data blink** off and it stays dark instead.
-- **No METAR**: an airport with no recent report has its LED off. It hasn't reported in the last 5 hours, or its code is wrong. The METARs page shows which airports have no data.
-- **Lightning**: an airport whose report has lightning (`LTG`) or a thunderstorm (`TS`, `TSRA`, `VCTS`...) flashes twice, quickly, every 2 seconds over its normal color, in **yellow** or **white**. Turn it off or change the color in **Config > Visualizers**.
+- **No METAR**: an airport with no recent report has its pixel off. It hasn't reported in the last 5 hours, or its code is wrong. The METARs page shows which airports have no data.
+- **Lightning**: an airport whose METAR has lightning (`LTG`) or a thunderstorm (`TS`, `TSRA`, `VCTS`...) flashes twice, quickly, every 2 seconds over its normal color, in **yellow** or **white**, and the legend lists it. In the **Global** card of **Config > Visualizers**, **Lightning animation** turns it on or off everywhere (on to start with) and **Lightning color** picks the color.
+- **Lightning on the forecasts**: Flight Category Forecast and Precipitation Forecast **don't flash lightning to start with**, since a flash over the changing steps is distracting. Turn on **Lightning on forecasts** (in the **Forecast** card of **Config > Visualizers**; it's only shown while Lightning animation is on) and they flash it too, over all the steps, from the METAR's lightning. Lightning animation still wins: with it off there is no lightning anywhere. The setting is `lightning.forecast`, off by default.
 - **Brightness**: all colors below are at full brightness. The day, dawn-and-dusk and night levels, and quiet hours, apply on top.
-- **Locate**: the Locate button pulses an airport's LED white over whatever it's showing.
-- **Virtual airports** (airports with no LED) show on the Map page in the same colors.
+- **Locate**: the Locate button pulses an airport's pixel white over whatever it's showing.
+- **Virtual airports** (airports with no pixel on the Chart) show on the Map page in the same colors.
 
-**Rainbow** and **Chase** are different: they're "exclusive". Each takes the whole strip, so Locate is paused while one runs (the Remote pages say so).
+**Rainbow** and **Chase** are different: they're "exclusive". Each takes the whole strip, so Locate is paused while one runs (the Cockpit and the Copilot say so).
 
 ---
 
@@ -74,7 +86,7 @@ Each airport in its flight category's color. The category comes from the METAR; 
 | 🔴 Red | **IFR** | 500 to 999 ft | 1 to under 3 miles |
 | 🟣 Purple | **LIFR** (low) | below 500 ft | under 1 mile |
 
-- **Estimated**: a station that doesn't report a category, but does report visibility or clouds, gets one worked out from them. Its LED **breathes slowly** in that category's color, so you can tell it's an estimate. (Turn **Estimated flight category breathing** off for a steady color.) On the OLED it shows as `VFR*`.
+- **Estimated**: a station that doesn't report a category, but does report visibility or clouds, gets one worked out from them. Its pixel **breathes slowly** in that category's color, so you can tell it's an estimate. (Turn **Estimated flight category breathing** off, in the **Flight Category** card of Config > Visualizers, for a steady color.) On the Micro it shows as `VFR*`.
 - **Missing**: no category, visibility or sky condition at all: slow red blink.
 
 ## Wind
@@ -248,7 +260,7 @@ The advisory over each airport, below 18,000 ft, from aviationweather.gov. The M
 
 Two at once (IFR and icing, say) alternate their colors. No advisory: dim white.
 
-A **SIGMET** takes over: the LED **blinks fast, bright and dim, in its hazard's color**.
+A **SIGMET** takes over: the pixel **blinks fast, bright and dim, in its hazard's color**.
 
 | Color | SIGMET |
 |---|---|
@@ -275,24 +287,71 @@ The temporary flight restriction each airport is in or near, from the FAA's TFR 
 | Effect | Meaning |
 |---|---|
 | Steady | The airport is **inside** the TFR |
-| Dim | **Nearby**: within 10 nautical miles of one (you can change the distance, 0 to 50 NM; 0 means inside only) |
+| Dim | **Nearby**: within 10 nautical miles of one (you can change the distance, 0 to 50 NM, in the **TFR** card of Config > Visualizers; 0 means inside only) |
 | Breathing | A TFR **starting within 24 hours** |
 | Dim white | No TFR within that distance |
 
 Missing: the TFR list hasn't loaded yet, or the airport's position isn't known. The Map page draws the TFR areas.
 
+## What the forecast visualizers share
+
+Flight Category Forecast and Precipitation Forecast look ahead with each airport's **TAF** (terminal aerodrome forecast), from aviationweather.gov. They work the same way:
+
+- **Four steps**: **Now** (from the METAR), then the TAF's forecast **+3h**, **+6h** and **+12h** from now. Every airport steps through them **together**, fading into the next step (the fade takes a second), and after +12h starts over at Now.
+- **Step time**: each step shows for 6 seconds to start with (2 to 30), plus the second of fade. Set it with **Forecast step time** in the **Forecast** card of **Config > Visualizers** (`visualizer.forecast_step_seconds`).
+- **TEMPO and PROB**: a TAF has groups for temporary changes (`TEMPO`) and possible ones (`PROB30`, `PROB40`). With **Forecast counts TEMPO and PROB** on (to start with), such a group in effect at a step counts when it's worse (Flight Category Forecast) or more significant (Precipitation Forecast) than the base forecast. Off follows the base forecast only (with its `FM` and `BECMG` changes).
+- **No forecast**: only about 700 US stations issue a TAF. An airport without one shows its weather now, then **dim white** for the forecast steps. Dim white also marks a step past the end of a TAF. It isn't a category or "dry": it mustn't look like good weather. The legend calls it "No forecast".
+- **Same all day**: an airport whose four steps look the same just stays steady.
+- **Step indicator**: the pages and screens show which step the pixels are on. The Map page's legend, Home and the Cockpit list Now, +3h, +6h and +12h with the current one lit; the Copilot shows the same row of steps; the Micro (when it shows the visualizer) puts it in its title, `FC +3h` or `PF +3h`. They follow the pixels, not the page: the steps count from when the pixels were last rebuilt (a fetch, a setting or a different visualizer). The API has it as `visualizer.step` in `/api/live`.
+- **Lightning**: off on these two to start with; see [Lightning on the forecasts](#what-every-weather-visualizer-shares).
+- **Fetching**: the TAFs are fetched in the background, at most every 30 minutes (they're issued about every 6 hours), so the Chart never waits for them. Until they arrive, the forecast steps are dim white.
+
+## Flight Category Forecast
+
+Each airport's flight category **now** (from the METAR), then as its TAF forecasts it **3, 6 and 12 hours** ahead, in the colors of [Flight Category](#flight-category):
+
+| Color | Meaning |
+|---|---|
+| 🟢 Green | **VFR** |
+| 🔵 Blue | **MVFR** |
+| 🔴 Red | **IFR** |
+| 🟣 Purple | **LIFR** |
+| Dim white | **No forecast**: the station issues no TAF, or its TAF doesn't reach that far |
+
+- The thresholds are Flight Category's: the worse of the ceiling and the visibility decides it, at each step.
+- **TEMPO and PROB**: when counted, a group in effect at a step counts if its category is worse; the worst category in effect shows.
+- Each step is a **steady** color (fading into the next); an estimated category now doesn't breathe here.
+- **Missing**: nothing to tell the category now from (no category, visibility or sky condition in the METAR): slow red blink.
+
+## Precipitation Forecast
+
+Each airport's weather **now** (from the METAR), then as its TAF forecasts it **3, 6 and 12 hours** ahead. Each step looks as it does in [Precipitation](#precipitation): the **color is what it is**, the **effect is how heavy** (light breathes, heavy blinks fast, in the vicinity is dim, two kinds alternate), and an effect keeps going through its step.
+
+| Color | Meaning |
+|---|---|
+| Precipitation's colors | Rain, drizzle, snow, ice, thunderstorm, squalls, fog... as in [Precipitation](#precipitation) |
+| Off | **Dry**: no weather now, or none forecast |
+| Dim white | **No forecast**: the station issues no TAF, or its TAF doesn't reach that far |
+
+- **TEMPO and PROB**: when counted, the **most significant** weather of a group in effect and the forecast it changes shows. Thunderstorms come first, then hazards (squalls, ash...), ice, snow, rain and the rest, as Precipitation ranks them; of two of one kind, the heavier.
+- **Missing**: weather codes now that the map doesn't know: slow red blink.
+
 ## Rainbow
 
-A rainbow cycling across the **whole strip**, one cycle every 5 seconds. It ignores the airports, so it's a way to see every LED work. It's exclusive (Locate is paused while it runs), and the Map page's virtual airports show it too.
+A rainbow cycling across the **whole strip**, one cycle every 5 seconds. It ignores the airports, so it's a way to see every LED on the strip work. It's exclusive (Locate is paused while it runs), and the Map page's virtual airports show it too.
 
 ## Chase
 
-**One blue LED at a time** moves along the strip, a tenth of a second per LED, then starts over, whatever the length of your strip. The way to check your wiring: if they light in the order you expect, the airports are in the right order (see [Setting up your airports](https://github.com/dman776/metarmap2#setting-up-your-airports)), and if one is dark, check its connection. It's exclusive, and virtual airports stay dark.
+**One blue pixel at a time** moves along the strip, a tenth of a second per pixel, then starts over, whatever the length of your strip. The way to check your wiring: if they light in the order you expect, the airports are in the right order (see [Setting up your airports](https://github.com/dman776/metarmap2#setting-up-your-airports)), and if one is dark, check its connection. It's exclusive, and virtual airports stay dark.
 
 ---
 
 ## See also
 
 - [Features](Features): everything MetarMap2 does
+- [Config reference](Config-Reference): every setting named on this page
+- [Cockpit and Copilot](Cockpit-and-Copilot): choosing visualizers from a tablet or the touchscreen
+- [Product names](Product-Names): Chart, Micro, Web, Cockpit and Copilot
 - [README, Settings](https://github.com/dman776/metarmap2#settings)
+- [README, Web API, Home Assistant and MetarMap2 Copilot](https://github.com/dman776/metarmap2#web-api-home-assistant-and-metarmap2-copilot)
 - [API.md](https://github.com/dman776/metarmap2/blob/master/API.md): switching visualizers from scripts

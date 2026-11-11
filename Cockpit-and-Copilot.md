@@ -1,0 +1,189 @@
+# Cockpit and Copilot
+
+Besides MetarMap2 Web, the Chart has two remote controls:
+
+- **MetarMap2 Cockpit**: a page on the Chart's own web server, laid out for a tablet in kiosk mode. You don't install anything. Open it on an iPad (or any tablet) and leave it by the Chart.
+- **MetarMap2 Copilot**: firmware for a small 2.8" ESP32-S3 touchscreen that sits beside the Chart. It's a separate, optional project: [metarmap2_remote](https://github.com/dman776/metarmap2_remote).
+
+Both of them only control the Chart. The Chart still fetches the weather and drives the pixels; the Cockpit and the Copilot read its state and send it the same controls as the Web. For what Chart, Micro, Web, Cockpit and Copilot each mean, see [Product names](Product-Names).
+
+---
+
+## The Cockpit
+
+### Opening it
+
+Click **Cockpit** in the Web's top menu, between Map and Config. Or go straight to its address: `http://metarmap.local/remote`. Use your Chart's IP address instead if `metarmap.local` doesn't work on your network.
+
+The Cockpit has no top menu of its own. It has a bar with the MetarMap2 plane and the name "Cockpit", three tabs (**Visualizer**, **Map** and **Info**), the Chart's address and, if the browser supports it, a **Fullscreen** button.
+
+### Full screen on an iPad: add it to the Home Screen
+
+To run the Cockpit full screen like an app, open it in Safari, tap **Share**, then **Add to Home Screen**. Its Home Screen icon is the MetarMap2 plane, with the name "Cockpit". Opened from there, it fills the screen with no Safari address bar, which suits a tablet that stays by the Chart. The same works on an iPhone, which has no fullscreen button in Safari.
+
+If you added the Cockpit to your Home Screen before version 26.11.10, its icon stays a blank page thumbnail. Remove it and add it again to get the plane.
+
+### Older iPads
+
+The Cockpit is built to work in the Safari of older iPads too. Its spacing works on Safari before 14.1. Since 26.11.10, the Map tab's background (the sectional, satellite or radar) shows again on older Safari, and the Info tab's buttons are no longer covered by the airports.
+
+### The Visualizer tab
+
+![The Cockpit's Visualizer tab on an earlier version: the Flight Category visualizer, its description, a chip for each visualizer and the legend](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_visualizer.png)
+
+*This screenshot is from an earlier version. The tabs are now Visualizer, Map and Info, the legend says "What the pixels mean", the chips have icons, and the controls along the bottom (below) aren't shown.*
+
+- **The running visualizer** in large type with its description, and **◀ / ▶** to step to the previous or next one. It follows the Chart, so it changes when auto-rotate, the Web or Home Assistant switches the visualizer.
+- **A chip for every visualizer**, each with its icon. Tap one to switch the Chart to it. All the visualizers are on the [Visualizers](Visualizers) page.
+- **The legend**, "What the pixels mean", for the running visualizer.
+- **The step indicator** on the forecast visualizers: Flight Category Forecast and Precipitation Forecast step every airport through **Now**, **+3h**, **+6h** and **+12h**, and the legend lists those four steps with the current one lit. It follows the pixels on the Chart, not the page.
+- **Along the bottom:**
+  - **Auto-rotate**, a switch. While it's on, a small clock counts down to the next visualizer.
+  - **Pixel brightness**, a slider. It holds until the next sunrise, sunset, dawn or dusk, which sets the brightness again.
+  - **Micro**, a switch to turn the Micro (the OLED screen) off or on, if you have one. It comes back on when the Chart restarts.
+
+### The Map tab
+
+This is the Web's live Map page inside the Cockpit, with pixels that mirror the Chart over a sectional, satellite or radar background. Tap an airport for its popup. With spoken weather on, the popup's **Listen** tab plays the airport's AWOS, and its ATIS where it publishes one. Leaving the Map tab stops it.
+
+### The Info tab: locate an airport, hear its AWOS or ATIS
+
+![The Cockpit's airports, on an earlier version where they had their own Locator tab: a button for each airport with its flight category's dot, and the search box](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_locator.png)
+
+*This screenshot is from an earlier version, when the airports had their own Locator tab. They're on the Info tab now, with the Locate, AWOS and ATIS choices above them.*
+
+The Info tab has a button for each of your airports, with a dot in its flight category's color. Above them you pick what a press does:
+
+- **Locate**: the airport's pixel pulses white on the Chart, so you can find it. While Rainbow or Chase runs (they use the whole strip), locating is paused and a badge says so.
+- **AWOS**: the Chart reads the airport's METAR aloud, the way an AWOS does. A bar shows what's being read, with **Stop**.
+- **ATIS**: the airport's real ATIS, read aloud. Only about 75 large US airports publish a digital one, so only those are offered. While it plays, the ATIS appears line by line in the FAA's text, with the line being read lit and kept in view, so you can learn to read one. Tap a line to jump the audio to it.
+
+**AWOS** shows only when spoken weather is on at the Chart, and **ATIS** only when Spoken ATIS is on too (both in **Config > System > Spoken weather**; see [Config reference](Config-Reference), and [Kokoro setup](Kokoro-Setup) for a speech server). With more than 12 airports there's a **Search airports** box.
+
+For a kiosk, `/remote#locator`, `/remote#awos` and `/remote#atis` open the Info tab in that mode. Otherwise the Cockpit comes back on the tab and mode you used last on that tablet.
+
+---
+
+## The Copilot
+
+### What it is
+
+MetarMap2 Copilot is a small touchscreen that sits beside the Chart and works like a small Cockpit. You can pick the visualizer, see what the pixels mean, set the pixels' brightness, turn auto-rotate on or off, find an airport's pixel, and hear an airport's weather through a small speaker. Everything is a tap, with big buttons and as little scrolling as possible.
+
+It talks to the Chart over your Wi-Fi, using only the Chart's API endpoints that need no login. It doesn't know the Web's username or password and can't change the Chart's saved settings, except auto-rotate. The Cockpit's Map tab, the visualizer's description and the Micro switch aren't on the Copilot.
+
+### Hardware
+
+The firmware runs on one board, the LCDwiki **ES3C28P** ([LCDwiki page](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display)), which PlatformIO calls `es3c28p`:
+
+- ESP32-S3 with 16 MB flash and 8 MB PSRAM. Its Wi-Fi is **2.4 GHz only**.
+- A 2.8" 320×240 LCD with a capacitive touchscreen, used in landscape with the USB-C port on the right.
+- An audio chip and amplifier for a small speaker (up to 2 W into 4 Ω, per the LCDwiki page) on its 2-pin 1.25 mm socket. The speaker is optional; without one the Copilot is simply silent.
+- An RGB LED on the back, which the Copilot uses as a status light (below).
+
+Power it from USB-C.
+
+### Installing it
+
+**On a new (blank) board**, all you need is Python 3 and a USB-C cable that carries data. Plug the board in, download [`install.py`](https://github.com/dman776/metarmap2_remote/blob/main/install.py) from the metarmap2_remote repository, and run:
+
+```sh
+python3 install.py              # the newest release
+python3 install.py --latest     # the newest build of the main branch (may be unfinished)
+```
+
+It downloads the release's **factory image** (the whole flash in one file), checks it against the checksum GitHub gives for it, and writes it to the board. It uses your esptool if you have one, or sets one up just for that run and removes it afterwards. If it can't reach the board, it shows the boot-mode steps (hold **BOOT**, tap **RESET**, release **BOOT**) and tries again.
+
+Other options: `--port PORT` if it doesn't find the board's serial port, `--file FILE` to flash a `factory.bin` you built yourself, and `--yes` to skip the "Go ahead?" question.
+
+Releases from **v26.11.08** on have a factory image, and `install.py` skips older ones.
+
+A factory image replaces everything on the board, saved settings included, so the Copilot starts in **Wi-Fi setup**. To update a Copilot that's already set up, don't use `install.py`. Update it over the air from its own update screen or its web page (see *Updates* below), which keeps its settings.
+
+To change the code or build it yourself with PlatformIO, see the [metarmap2_remote README](https://github.com/dman776/metarmap2_remote#setup). A `factory.bin` you build yourself contains your Wi-Fi password and other secrets, so don't share it.
+
+### Wi-Fi setup
+
+A Copilot that isn't set up yet opens its own open Wi-Fi network, named **MetarMap2-Copilot-** followed by four characters from the board (for example `MetarMap2-Copilot-8160`). Its screen shows the network's name and a QR code that a phone's camera scans to join it.
+
+1. Join that network from your phone.
+2. The setup page opens by itself, like a hotel's Wi-Fi sign-in page (a "captive portal"). If it doesn't, go to **http://192.168.4.1/**.
+3. Pick your Wi-Fi from the list (2.4 GHz networks only), or **Other network...** for a hidden one, and enter its password.
+4. Enter the Chart's address (`metarmap.local` unless you gave the Pi another hostname) and port.
+5. Tap **Save and connect**. The Copilot restarts on your Wi-Fi.
+
+There's no login on this page, since you have to be at the Copilot to use it. If a Copilot that was set up can't join its Wi-Fi any more (a new router, a changed password), its startup screen shows a **Wi-Fi setup** button once it says "Can't join" or "Can't find". The same network and page come up. Wi-Fi setup closes when you tap **Cancel**, after 10 minutes with no phone joined, or when the saved Wi-Fi comes back.
+
+### The Copilot's own web page
+
+The Copilot has its own web page at **http://metarmap-copilot.local/**, or at its IP address (the startup screen shows it as "Settings: http://..."). Log in as **metar** with the password **map**, the same defaults as the Web, and change the password on the page. The page reminds you while it's still `map`.
+
+- **Screen**: a picture of the Copilot's screen, refreshed when you ask or live (about once a second), with **Download PNG**.
+- **Firmware**: the installed and available versions, the update channel and branch, **Check now** and **Install**.
+- **Settings**: the Wi-Fi network and password and the Chart's address and port. **Save and restart** restarts the Copilot with them. The status light's brightness is here too.
+- **Log**: the latest part of the Copilot's log, which you can follow live or download.
+
+Live control of the Chart stays on the touchscreen, the Web and the Cockpit.
+
+### The status light
+
+The board's RGB LED on the back glows on the wall behind the Copilot, so you can tell its state from across the room:
+
+| Color | Meaning |
+|---|---|
+| **Blue**, blinking | Joining the Wi-Fi |
+| **Blue**, steady | Can't join the Wi-Fi (the screen says "Can't join" at the same moment) |
+| **Green**, fading out after 10 s | Reached the Chart. After that the light stays dark while all is well |
+| **Red** | The Chart stopped answering (Wi-Fi still up). The screen goes back to the startup screen |
+| **Purple**, breathing slowly | In Wi-Fi setup |
+| **Yellow**, blinking | Installing a firmware update |
+
+Set its brightness with the slider in **Settings** on the Copilot's web page. It starts at **5%**, and 0 turns it off.
+
+### The screens
+
+A rail down the left has three buttons: **Pixels**, **Airports** and the **logo**. Screenshots of each screen are at the top of the [metarmap2_remote README](https://github.com/dman776/metarmap2_remote#readme).
+
+**Pixels** (the visualizer)
+
+- The running visualizer, large, with its icon, and **◀ / ▶** on either side to step through them. It follows the Chart when something else changes the visualizer. A name too long for the header shows its short name (for example "FC Forecast").
+- Tap the visualizer for the **picker**: every visualizer at once, a tile each with its icon and short name, the running one lit. Tap one to switch the Chart to it. Rainbow and Chase have a purple border because they take over the whole strip.
+- **Step chips** on the forecast visualizers: Flight Category Forecast (its icon is a clock) and Precipitation Forecast (an umbrella) step every airport through Now, +3h, +6h and +12h, and a row of four chips under the name shows which step the Chart is on. These need a Chart newer than 26.11.08.
+- **The legend**, showing only what the Chart is showing right now. If every airport is VFR, it lists just VFR. A long legend glides slowly up and down by itself, or you can scroll it with a finger.
+- Along the bottom: **Auto** (auto-rotate, lit while on, counting down to the next visualizer) and **Pixels**, the pixels' brightness. **Pixels** opens a sheet with a slider, **-** and **+** (5% a press), and 10%, 25%, 50% and 100%.
+
+**Airports**
+
+- A tile for every airport in its flight category's color, alphabetical, twelve to a page. Swipe left or right, or tap the strip below, to change pages.
+- Tap an airport and its pixel pulses white on the Chart, and its **card** opens with its code, flight category, name and METAR, and three big buttons:
+  - **Locate**: pulse the pixel again. For 2 seconds after a locate, the card says "Pixel pulsing on the Chart".
+  - **AWOS**: read the METAR aloud through the speaker.
+  - **ATIS**: read the airport's real ATIS aloud, where it publishes one. As it plays, the card shows the ATIS line by line in the FAA's text, with the line being said lit (**read-along**). Tap the text to stop.
+- While audio plays, its button turns into **Stop**, and a volume slider appears on the card. Closing the card stops the audio.
+- A tile also flashes when the Chart pulses that airport from anywhere else. While Rainbow or Chase runs, the tiles are dimmed and the card says locating is paused.
+- AWOS and ATIS work only while the Chart can speak: spoken weather on (and Spoken ATIS, for the ATIS) in the Chart's **Config > System > Spoken weather**, with a speech server set. Otherwise they're dimmed. If the Chart can't read something, the Copilot shows why, in the Chart's words.
+
+**The logo**
+
+- Its dot shows the connection to the Chart: green, or red while the Chart doesn't answer (and the screen dims). A yellow star on it means a firmware update is available.
+- Tap it for the startup screen, with the versions and the Chart's address, and a **Firmware** button (**Update v...** when there's an update).
+
+The Copilot clicks quietly from its speaker at each touch.
+
+### Updates
+
+The Copilot checks the metarmap2_remote repository's GitHub releases for new firmware when it starts and every 6 hours. When there's an update, a yellow star appears on the logo.
+
+To install it, tap the logo, then **Update v...** (or **Firmware**), then **UPDATE**. Or use **Install** on the Copilot's web page. The Copilot downloads the firmware, checks it against GitHub's checksum, installs it and restarts, keeping its settings. The status light blinks yellow while it installs. The new firmware goes into a spare slot while the running one carries on, so a failed or interrupted download leaves the Copilot as it was.
+
+There are three update channels, the same as the Chart's:
+
+- **Releases**: the newest release, if it's newer than the installed one.
+- **Latest commit**: the newest build of the main branch.
+- **Branch**: the newest build of a branch you pick.
+
+Some Copilot features need a recent Chart, such as the step chips (newer than 26.11.08) and spoken weather (newer than 26.11.07). Keep the Chart updated as well. See [Features](Features).
+
+### The 3D-printed bezel
+
+The metarmap2_remote repository has a bezel you can print to mount the screen in your Chart: [`bezel/Metarmap Remote es3c28p_bezel_and_frame.3mf`](https://github.com/dman776/metarmap2_remote/blob/main/bezel/Metarmap%20Remote%20es3c28p_bezel_and_frame.3mf), a bezel and frame for the ES3C28P. It's a Bambu Studio / OrcaSlicer project in two parts, a black bezel and a yellow logo, so it prints in two colors (or in one if you leave the logo out). It was sliced for a Flashforge AD5X, so pick your own printer and filament in the slicer and slice it again.
