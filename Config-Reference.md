@@ -103,7 +103,7 @@ What each visualizer shows is on the [Visualizers](Visualizers) page.
 | Auto-rotate visualizers | Cycles through the visualizers on a timer. Picking one by hand shows it for the whole delay before the next change. | off | on / off | `visualizer.auto_rotate.enabled` | right away |
 | Auto-rotate delay *(while auto-rotate is on)* | Time on each visualizer. The new delay starts counting when it is saved. | 60 s | 10-600 s, in steps of 10 | `visualizer.auto_rotate.delay_seconds` | right away |
 | Skip visualizers with nothing to show *(while auto-rotate is on)* | Leaves out a visualizer while every pixel would be off with it, such as Precipitation on a dry day. A red "METAR not available" blink counts as something to show. | off | on / off | `visualizer.auto_rotate.skip_dark` | right away |
-| Visualizers in auto-rotate *(while auto-rotate is on)* | Untick the ones to leave out. Some visualizers are always left out (the page names them). The previous/next buttons still reach every visualizer. | none left out | a tick box per visualizer | `visualizer.auto_rotate.skip` (a list of ids, for example `["wind","wind_gusts"]`, URL-encoded) | right away |
+| Visualizers in auto-rotate *(while auto-rotate is on)* | Untick the ones to leave out. Some visualizers are always left out (the page names them). The previous/next buttons still reach every visualizer. Pressing and holding a visualizer on the Cockpit or the Copilot edits this same list. | none left out | a tick box per visualizer | `visualizer.auto_rotate.skip` (a list of ids, for example `["wind","wind_gusts"]`, URL-encoded) | right away |
 
 ### Flight Category
 

@@ -34,7 +34,7 @@ The Cockpit is built to work in the Safari of older iPads too. Its spacing works
 *This screenshot is from an earlier version. The tabs are now Visualizer, Map and Info, the legend says "What the pixels mean", the chips have icons, and the controls along the bottom (below) aren't shown.*
 
 - **The running visualizer** in large type with its description, and **◀ / ▶** to step to the previous or next one. It follows the Chart, so it changes when auto-rotate, the Web or Home Assistant switches the visualizer.
-- **A chip for every visualizer**, each with its icon. Tap one to switch the Chart to it. All the visualizers are on the [Visualizers](Visualizers) page.
+- **A chip for every visualizer**, each with its icon. Tap one to switch the Chart to it. **Press and hold** one for about half a second to leave it out of auto-rotate: its icon dims, a small **skip** badge shows and a message says "skipped". Hold it again to put it back ("back in rotation"). It's the same list as **Config > Visualizers > Visualizers in auto-rotate**, kept on the Chart, so a change made on the Web, the Copilot or here shows everywhere. Rainbow and Chase can't be skipped, and neither can the last visualizer still in rotation. All the visualizers are on the [Visualizers](Visualizers) page.
 - **The legend**, "What the pixels mean", for the running visualizer.
 - **The step indicator** on the forecast visualizers: Flight Category Forecast and Precipitation Forecast step every airport through **Now**, **+3h**, **+6h** and **+12h**, and the legend lists those four steps with the current one lit. It follows the pixels on the Chart, not the page.
 - **Along the bottom:**
@@ -70,7 +70,7 @@ For a kiosk, `/remote#locator`, `/remote#awos` and `/remote#atis` open the Info 
 
 MetarMap2 Copilot is a small touchscreen that sits beside the Chart and works like a small Cockpit. You can pick the visualizer, see what the pixels mean, set the pixels' brightness, turn auto-rotate on or off, find an airport's pixel, and hear an airport's weather through a small speaker. Everything is a tap, with big buttons and as little scrolling as possible.
 
-It talks to the Chart over your Wi-Fi, using only the Chart's API endpoints that need no login. It doesn't know the Web's username or password and can't change the Chart's saved settings, except auto-rotate. The Cockpit's Map tab, the visualizer's description and the Micro switch aren't on the Copilot.
+It talks to the Chart over your Wi-Fi, using only the Chart's API endpoints that need no login. It doesn't know the Web's username or password and can't change the Chart's saved settings, except auto-rotate and which visualizers auto-rotate skips. The Cockpit's Map tab, the visualizer's description and the Micro switch aren't on the Copilot.
 
 ### Hardware
 
@@ -120,7 +120,7 @@ The Copilot has its own web page at **http://metarmap-copilot.local/**, or at it
 
 - **Screen**: a picture of the Copilot's screen, refreshed when you ask or live (about once a second), with **Download PNG**.
 - **Firmware**: the installed and available versions, the update channel and branch, **Check now** and **Install**.
-- **Settings**: the Wi-Fi network and password and the Chart's address and port. **Save and restart** restarts the Copilot with them. The status light's brightness is here too.
+- **Settings**: the Wi-Fi network and password and the Chart's address and port. **Save and restart** restarts the Copilot with them. The status light's brightness is here too, and **Sounds** (on at first), which covers the airplane chime and the pops, not the touch click.
 - **Log**: the latest part of the Copilot's log, which you can follow live or download.
 
 Live control of the Chart stays on the touchscreen, the Web and the Cockpit.
@@ -148,6 +148,7 @@ A rail down the left has three buttons: **Pixels**, **Airports** and the **logo*
 
 - The running visualizer, large, with its icon, and **◀ / ▶** on either side to step through them. It follows the Chart when something else changes the visualizer. A name too long for the header shows its short name (for example "FC Forecast").
 - Tap the visualizer for the **picker**: every visualizer at once, a tile each with its icon and short name, the running one lit. Tap one to switch the Chart to it. Rainbow and Chase have a purple border because they take over the whole strip.
+- **Press and hold** a tile (about 600 ms) to leave that visualizer out of auto-rotate, and hold it again to put it back, as on the Cockpit. A skipped visualizer's icon is dimmed, with a small **SKIP** badge. A tap still switches the Chart to it; the hold doesn't. A hold that works shows only the mark and a pop (high to skip, low to put back, with **Sounds** on); a message shows for a moment only when something's wrong. Rainbow and Chase are always left out, and the last visualizer still in rotation can't be skipped. The skip list is the Chart's (the same as **Config > Visualizers > Visualizers in auto-rotate**), so a change made there or on the Cockpit shows here within a couple of seconds. This needs a Chart newer than 26.11.10 and a Copilot firmware newer than v26.11.10; with an older Chart a hold says "Update the Chart to skip visualizers".
 - **Step chips** on the forecast visualizers: Flight Category Forecast (its icon is a clock) and Precipitation Forecast (an umbrella) step every airport through Now, +3h, +6h and +12h, and a row of four chips under the name shows which step the Chart is on. These need a Chart newer than 26.11.08.
 - **The legend**, showing only what the Chart is showing right now. If every airport is VFR, it lists just VFR. A long legend glides slowly up and down by itself, or you can scroll it with a finger.
 - Along the bottom: **Auto** (auto-rotate, lit while on, counting down to the next visualizer) and **Pixels**, the pixels' brightness. **Pixels** opens a sheet with a slider, **-** and **+** (5% a press), and 10%, 25%, 50% and 100%.
@@ -159,7 +160,7 @@ A rail down the left has three buttons: **Pixels**, **Airports** and the **logo*
   - **Locate**: pulse the pixel again. For 2 seconds after a locate, the card says "Pixel pulsing on the Chart".
   - **AWOS**: read the METAR aloud through the speaker.
   - **ATIS**: read the airport's real ATIS aloud, where it publishes one. As it plays, the card shows the ATIS line by line in the FAA's text, with the line being said lit (**read-along**). Tap the text to stop.
-- While audio plays, its button turns into **Stop**, and a volume slider appears on the card. Closing the card stops the audio.
+- While audio plays, its button turns into **Stop**, and a volume slider appears on the card. Closing the card stops the audio. The splash has the same volume (see **The logo**).
 - A tile also flashes when the Chart pulses that airport from anywhere else. While Rainbow or Chase runs, the tiles are dimmed and the card says locating is paused.
 - AWOS and ATIS work only while the Chart can speak: spoken weather on (and Spoken ATIS, for the ATIS) in the Chart's **Config > System > Spoken weather**, with a speech server set. Otherwise they're dimmed. If the Chart can't read something, the Copilot shows why, in the Chart's words.
 
@@ -167,8 +168,9 @@ A rail down the left has three buttons: **Pixels**, **Airports** and the **logo*
 
 - Its dot shows the connection to the Chart: green, or red while the Chart doesn't answer (and the screen dims). A yellow star on it means a firmware update is available.
 - Tap it for the startup screen, with the versions and the Chart's address, and a **Firmware** button (**Update v...** when there's an update).
+- On that screen (not the one at startup), a speaker button at the top right opens a **volume slider**: the speaker's volume, the same as the airport card's. Its symbol shows the level, crossed out at 0%, which is mute. Letting go plays a short pop at the new level. A tap beside the slider, or 4 seconds without a touch, closes it.
 
-The Copilot clicks quietly from its speaker at each touch.
+The Copilot clicks quietly from its speaker at each touch. It also plays an airplane chime when it first reaches the Chart (not again within a minute, so a flaky Wi-Fi doesn't keep ringing), and a short pop when you hold a visualizer to skip it (high) or put it back (low), or let go of the volume slider. The **Sounds** checkbox on the Copilot's web page turns the chime and the pops off; the touch click stays.
 
 ### Updates
 

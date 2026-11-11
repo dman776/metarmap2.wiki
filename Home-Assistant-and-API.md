@@ -124,7 +124,7 @@ curl -s http://metarmap.local/api/status | jq -r '.airports[] | "\(.code) \(.fli
 
 ### Controlling the Chart (no login)
 
-These take effect immediately but are **not saved**: a restart forgets them. (Auto-rotate on/off is the exception; it is saved.)
+These take effect immediately but are **not saved**: a restart forgets them. (Auto-rotate on/off and skip/unskip are the exceptions; they are saved.)
 
 | Endpoint | What it does |
 |---|---|
@@ -132,11 +132,12 @@ These take effect immediately but are **not saved**: a restart forgets them. (Au
 | `/visualizer/<id>` | Switch visualizer by id (for example `wind_direction`) or by number |
 | `/visualizer/next`, `/visualizer/previous` | Step through the visualizers |
 | `/visualizer/auto_rotate/on`, `/visualizer/auto_rotate/off` | Auto-rotate |
+| `/visualizer/<id>/skip`, `/visualizer/<id>/unskip` | Leave a visualizer out of auto-rotate, or put it back. **Saved** (in `visualizer.auto_rotate.skip`), and answers JSON, unlike the others: `{"id": "wind", "skipped": true, "skip": ["wind"]}`. A 400 with a JSON `reason` (`unknown`, `exclusive` or `last`) when it can't. It doesn't restart the auto-rotate countdown |
 | `/display/on`, `/display/off` | Turn the Micro on or off |
 | `/locate/<pixel>` | Pulse one pixel white (ignored by Rainbow and Chase) |
 | `/fetch` | Fetch METARs now. The request waits until done, up to about 30 seconds |
 
-These return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.
+Except skip and unskip, these return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.
 
 ```sh
 curl http://metarmap.local/brightness/0.25
