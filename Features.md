@@ -69,7 +69,7 @@ More: [README, Screenshots](https://github.com/dman776/metarmap2#screenshots).
 ## Cockpit and Copilot
 
 - **MetarMap2 Cockpit** (the `/remote` page): laid out for an iPad in kiosk mode (add it to the Home Screen to run it full screen; it has its own icon there). A **Visualizer** tab to pick a visualizer and see the legend, with auto-rotate and brightness controls; a **Map** tab; and an **Info** tab with every airport and a **Locate | AWOS | ATIS** selector for what a tap does.
-- **MetarMap2 Copilot**: [metarmap2_remote](https://github.com/dman776/metarmap2_remote) is the firmware for a small 2.8" ESP32-S3 touchscreen that sits beside the Chart and works like the Cockpit, with a speaker for the spoken weather. A status light on the back glows on the wall behind it so you can tell its state from across the room (blue joining Wi-Fi, red when the Chart stops answering, yellow while a firmware update installs). It updates itself from GitHub releases.
+- **MetarMap2 Copilot**: [metarmap2_remote](https://github.com/dman776/metarmap2_remote) is the firmware for a small 2.8" ESP32-S3 touchscreen that sits beside the Chart and works like the Cockpit, with a speaker for the spoken weather. A status light on the back glows on the wall behind it so you can tell its state from across the room (blue joining Wi-Fi, red when the Chart stops answering, yellow while a firmware update installs). It updates itself from GitHub releases, and can install any older release too (**Pick release**).
 
 More: [Cockpit and Copilot](Cockpit-and-Copilot), and [README, Cockpit](https://github.com/dman776/metarmap2#cockpit).
 
@@ -81,7 +81,7 @@ The Chart can read an airport's weather aloud, through a speech server you run o
 - **ATIS**: for the roughly 75 large US airports that publish a digital ATIS, its real ATIS: the information letter, the runways and approaches in use, the NOTAMs. The FAA's shorthand is written out as words so the voice reads it right.
 - **Read along**: while an ATIS plays, the text shows line by line, the FAA's text over how it's said, with the line being said lit. Click a line to jump the audio to it. A good way to learn to read an ATIS.
 - **Pronunciation**: your own way of saying a fix, a local name, or a typo in the FAA's text, for every airport or one.
-- **Speech servers**: Piper (in Home Assistant) or Kokoro (Kokoro-FastAPI).
+- **Speech servers**: Piper (in Home Assistant) or Kokoro (Kokoro-FastAPI). A slow or stuck server ends in a clear message instead of a long wait (the **Time limit** setting, 120 s at first), and the Chart then leaves it alone for a short while.
 
 Set up in **Config > System > Spoken weather**. Guides: [Kokoro Setup](Kokoro-Setup). More: [README, Spoken weather](https://github.com/dman776/metarmap2#spoken-weather) and [Spoken ATIS](https://github.com/dman776/metarmap2#spoken-atis).
 

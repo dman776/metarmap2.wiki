@@ -62,7 +62,6 @@ The device is named **MetarMap2** (model "MetarMap2 Chart").
 
 Notes:
 
-- Auto-rotate settings only take effect after the Chart restarts.
 - Brightness set from the LEDs light is not saved, and the Chart's own schedule overrides it at dawn, sunrise, sunset and dusk. To change what each time of day uses, set the Daytime, Dawn-dusk and Night numbers; the Chart loads new levels at midnight or on restart.
 - The per-airport sensors are off until you enable them (**Settings > Devices & services > MetarMap2 > entities**).
 
@@ -110,7 +109,7 @@ The full contract (every field and endpoint) is in [API.md on GitHub](https://gi
 | `/api/status` | JSON snapshot: software version, brightness, the running visualizer (with its legend), the list of all visualizers, saved config values, and every airport with its flight category and METAR details. This is what Home Assistant uses |
 | `/api/live` | JSON of what the Chart is doing right now (the Map page polls it every second) |
 
-`/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`. Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
+`/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`. `/api/live` also has `speechOk` and `speechError`, how the last spoken clip went (`null` before any clip; `false` with the reason after a failure). Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
 
 ```sh
 curl http://metarmap.local/api/status

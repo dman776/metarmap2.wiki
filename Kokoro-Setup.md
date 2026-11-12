@@ -401,7 +401,9 @@ On the Chart: **Config > System > Spoken weather**.
 
 For airports with a digital ATIS, also turn on **Spoken ATIS**; see *Spoken ATIS* in the README.
 
-The first time you play an airport, the Chart waits for Kokoro to make the audio: an AWOS is short, and an ATIS (a minute or more of speech) takes longer, about half a minute on the author's server. The map allows up to **2 minutes**. After that the audio is kept until the text changes.
+The first time you play an airport, the Chart waits for Kokoro to make the audio: an AWOS is short, and an ATIS (a minute or more of speech) takes longer, about half a minute on the author's server. The Chart allows up to **2 minutes** by default (**Time limit**, right below Spoken ATIS in the same card, 5 to 300 seconds). A Kokoro without a GPU may need a longer Time limit for a long ATIS. The Copilot waits 120 s for the first audio. After that the audio is kept until the text changes.
+
+If Kokoro doesn't answer in time, the Chart says "Kokoro didn't answer in N s", then stops asking it for 30 seconds (longer each time, up to 5 minutes) and answers at once "The speech server isn't answering; trying again in N s". **Test** in Config and the speaker on the Pronunciation page still ask Kokoro at once, so you can try again right after restarting it. Asking for the same text twice at once makes one recording.
 
 ---
 
@@ -437,6 +439,8 @@ Then check the Chart can reach it (run on the Pi, or from any computer on the sa
 | It runs but is slow with a GPU | Check the GPU is used: `nvidia-smi` on the machine running Kokoro while it speaks. If not, you're on the CPU image/script, or the container lost the GPU (`nvidia-smi` inside it fails). |
 | `nvidia-smi` in the Proxmox container fails | Driver versions differ between host and container; `/dev/nvidia*` is missing on the host; or the container wasn't restarted after adding the devices. Compare `nvidia-smi` on both. |
 | `docker run --gpus all` errors in an LXC | The container needs `nesting=1,keyctl=1`, the NVIDIA Container Toolkit configured for Docker, and `no-cgroups = true` in `/etc/nvidia-container-runtime/config.toml`. |
+| Spoken weather takes minutes, or downloads are slow on the Chart | Check Wi-Fi power saving on the Chart: `iw dev wlan0 get power_save` should say `Power save: off`. With it on, a Pi Zero W downloaded from other hosts at about 19 KB/s (about 690 KB/s with it off). `./install.sh` now turns it off for good (it installs `iw` and adds a `wifi-powersave-off.service` systemd unit, or sets NetworkManager's `wifi.powersave = 2`), so re-run `./install.sh` on an existing Chart to get it. Also check the network path between the Chart and the speech server (Wi-Fi signal, a slow router). |
+| "Kokoro didn't answer in N s" | The server is slow or stuck. Raise **Time limit** in Config > System > Spoken weather (a Kokoro without a GPU may need more), and look at its log. |
 | A voice sounds wrong, or says an ATIS word oddly | Change the voice or speed in Config. For an ATIS word the Chart says badly, use the Chart's **Pronunciation** page (Config > System > Spoken weather). |
 
 ## See also

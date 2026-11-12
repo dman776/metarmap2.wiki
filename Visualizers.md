@@ -32,7 +32,7 @@ The number and the id are what the [API](https://github.com/dman776/metarmap2/bl
 
 - **On the Web:** the Home page's visualizer picker.
 - **On the Cockpit** (the kiosk page at `/remote`): its **Visualizer** tab.
-- **On the Copilot** (the ESP32 touchscreen): a chip for each visualizer on its Pixels screen.
+- **On the Copilot** (the ESP32 touchscreen): a chip for each visualizer on its Chart panel.
 
 More on the last two in [Cockpit and Copilot](Cockpit-and-Copilot).
 - **From a script:** `http://metarmap.local/visualizer/wind`, with the id or the number. `next` and `previous` step through them.

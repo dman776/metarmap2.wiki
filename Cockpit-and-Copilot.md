@@ -121,9 +121,16 @@ The Copilot has its own web page at **http://metarmap-copilot.local/**, or at it
 - **Screen**: a picture of the Copilot's screen, refreshed when you ask or live (about once a second), with **Download PNG**.
 - **Firmware**: the installed and available versions, the update channel and branch, **Check now** and **Install**.
 - **Settings**: the Wi-Fi network and password and the Chart's address and port. **Save and restart** restarts the Copilot with them. The status light's brightness is here too, and **Sounds** (on at first), which covers the airplane chime and the pops, not the touch click.
-- **Log**: the latest part of the Copilot's log, which you can follow live or download.
+- **Remote control (for screenshots)**, off at first: see *Remote control* below.
+- **Log**: the latest part of the Copilot's log, which you can follow live or download. It starts with why the last run ended (power-on, software restart, panic, task watchdog, brownout) and, after a crash, the crash's task and backtrace.
 
 Live control of the Chart stays on the touchscreen, the Web and the Cockpit.
+
+#### Remote control (for screenshots)
+
+With **Remote control (for screenshots)** on, a script that has the page's login can show the Copilot's screens and take PNGs of them over HTTP (`GET /api/ui/state`, `POST /api/ui/show`, `/api/ui/card` and `/api/ui/visualizer`; the repository's `tools/shoot.py` does it for you). It really acts: switching a visualizer, locating an airport and playing AWOS or ATIS work on the Chart and the speaker. It is off until you turn it on, and the checkbox refuses to turn on while the web password is still the default `map`, so change the password first.
+
+Whatever the setting, every POST to the Copilot's web server needs the header `X-Copilot: 1` (its own page sends it), and the address in the request must be the Copilot's IP or `metarmap-copilot.local`. A name your router gives it, such as `metarmap-copilot.lan`, is refused, so use the IP. The details are in the [metarmap2_remote README](https://github.com/dman776/metarmap2_remote#screenshots-over-http).
 
 ### The status light
 
@@ -142,9 +149,9 @@ Set its brightness with the slider in **Settings** on the Copilot's web page. It
 
 ### The screens
 
-A rail down the left has three buttons: **Pixels**, **Airports** and the **logo**. Screenshots of each screen are at the top of the [metarmap2_remote README](https://github.com/dman776/metarmap2_remote#readme).
+A rail down the left has three buttons: **Chart**, **Airports** and the **logo**. They open the Chart panel and the Airports panel; the logo opens the startup screen. Screenshots of each screen are at the top of the [metarmap2_remote README](https://github.com/dman776/metarmap2_remote#readme).
 
-**Pixels** (the visualizer)
+**Chart** (the visualizer)
 
 - The running visualizer, large, with its icon, and **◀ / ▶** on either side to step through them. It follows the Chart when something else changes the visualizer. A name too long for the header shows its short name (for example "FC Forecast").
 - Tap the visualizer for the **picker**: every visualizer at once, a tile each with its icon and short name, the running one lit. Tap one to switch the Chart to it. Rainbow and Chase have a purple border because they take over the whole strip.
@@ -161,6 +168,8 @@ A rail down the left has three buttons: **Pixels**, **Airports** and the **logo*
   - **AWOS**: read the METAR aloud through the speaker.
   - **ATIS**: read the airport's real ATIS aloud, where it publishes one. As it plays, the card shows the ATIS line by line in the FAA's text, with the line being said lit (**read-along**). Tap the text to stop.
 - While audio plays, its button turns into **Stop**, and a volume slider appears on the card. Closing the card stops the audio. The splash has the same volume (see **The logo**).
+- One press counts once: the card's **Locate**, **AWOS** and **ATIS** buttons ignore a second press within 0.7 s, so a finger the touchscreen loses for a moment can't stop and start the audio again. A press on **AWOS** or **ATIS** while it is still "Getting..." or playing stops it.
+- A slow or silent Chart ends as "no answer" on the card (after 2 minutes, or at once if the Chart closes the connection) instead of restarting the Copilot. **Stop**, closing the card, or another AWOS or ATIS ends the wait at once.
 - A tile also flashes when the Chart pulses that airport from anywhere else. While Rainbow or Chase runs, the tiles are dimmed and the card says locating is paused.
 - AWOS and ATIS work only while the Chart can speak: spoken weather on (and Spoken ATIS, for the ATIS) in the Chart's **Config > System > Spoken weather**, with a speech server set. Otherwise they're dimmed. If the Chart can't read something, the Copilot shows why, in the Chart's words.
 
@@ -170,7 +179,7 @@ A rail down the left has three buttons: **Pixels**, **Airports** and the **logo*
 - Tap it for the startup screen, with the versions and the Chart's address, and a **Firmware** button (**Update v...** when there's an update).
 - On that screen (not the one at startup), a speaker button at the top right opens a **volume slider**: the speaker's volume, the same as the airport card's. Its symbol shows the level, crossed out at 0%, which is mute. Letting go plays a short pop at the new level. A tap beside the slider, or 4 seconds without a touch, closes it.
 
-The Copilot clicks quietly from its speaker at each touch. It also plays an airplane chime when it first reaches the Chart (not again within a minute, so a flaky Wi-Fi doesn't keep ringing), and a short pop when you hold a visualizer to skip it (high) or put it back (low), or let go of the volume slider. The **Sounds** checkbox on the Copilot's web page turns the chime and the pops off; the touch click stays.
+The Copilot clicks quietly from its speaker once per touch. It also plays an airplane chime when it first reaches the Chart (not again within a minute, so a flaky Wi-Fi doesn't keep ringing), and a short pop when you hold a visualizer to skip it (high) or put it back (low), or let go of the volume slider. The **Sounds** checkbox on the Copilot's web page turns the chime and the pops off; the touch click stays.
 
 ### Updates
 
@@ -178,11 +187,12 @@ The Copilot checks the metarmap2_remote repository's GitHub releases for new fir
 
 To install it, tap the logo, then **Update v...** (or **Firmware**), then **UPDATE**. Or use **Install** on the Copilot's web page. The Copilot downloads the firmware, checks it against GitHub's checksum, installs it and restarts, keeping its settings. The status light blinks yellow while it installs. The new firmware goes into a spare slot while the running one carries on, so a failed or interrupted download leaves the Copilot as it was.
 
-There are three update channels, the same as the Chart's:
+There are four update channels, the first three the same as the Chart's:
 
 - **Releases**: the newest release, if it's newer than the installed one.
 - **Latest commit**: the newest build of the main branch.
 - **Branch**: the newest build of a branch you pick.
+- **Pick release**: choose any published release, older ones too, and install it. It lists the 15 newest releases that have the firmware file, newest first, on the update screen and on the Copilot's web page. The screen says whether the one you picked is older, newer or the same as the installed one. Your settings are kept. While the channel is Pick release no update star shows, so the Copilot doesn't tell you about new releases. To get back, choose **Releases**, **Latest commit** or **Branch** on the update screen of the old firmware (on the logo's splash screen, **Firmware** or **Update v...**). The oldest releases on offer, v26.11.05 to v26.11.07, have no Wi-Fi setup and no web page, and ATIS first shipped in v26.11.08.
 
 Some Copilot features need a recent Chart, such as the step chips (newer than 26.11.08) and spoken weather (newer than 26.11.07). Keep the Chart updated as well. See [Features](Features).
 

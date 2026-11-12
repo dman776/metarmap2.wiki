@@ -203,7 +203,7 @@ The System tab has three cards: Software, Spoken weather and Access. (The Softwa
 
 ### Spoken weather
 
-Airports' METARs read aloud, as an AWOS reads them: the Cockpit's Info tab, the AWOS buttons on the METARs page, and `/api/speak/<code>.audio`. A speech server on another computer does the speaking; the Chart keeps each recording until the next METAR. To set up a Kokoro server see [Kokoro setup](Kokoro-Setup). Changes apply right away.
+Airports' METARs read aloud, as an AWOS reads them: the Cockpit's Info tab, the AWOS buttons on the METARs page, and `/api/speak/<code>.audio`. A speech server on another computer does the speaking; the Chart keeps each recording until the next METAR. To set up a Kokoro server see [Kokoro setup](Kokoro-Setup). Changes apply right away. Asking for the same text twice at once makes one recording.
 
 | Label | What it does | Default | Choices | Key |
 |---|---|---|---|---|
@@ -217,7 +217,8 @@ Airports' METARs read aloud, as an AWOS reads them: the Cockpit's Info tab, the 
 | Speed *(Kokoro)* | How fast it reads; 1 is normal. | 1x | 0.5x-2x | `speech.kokoro_speed` |
 | Pronunciation | Opens the Pronunciation page, where you tell the voice how to say airport names, local names, fixes and the FAA's odd spellings, in the AWOS and the ATIS. Saved as a list (not through `/config/edit`). | empty list | | `speech.tunings` |
 | Spoken ATIS | The real ATIS too, for airports that publish a digital one (about 75 large US airports), from atis.info, an unofficial service. Only asked when you play one. | off | on / off | `speech.atis` |
-| Test | Plays the first airport's weather in your browser, to check that speech works. | | | |
+| Time limit | The most time a speech server has to make one clip, connecting and reading included. A Kokoro without a GPU may need more for a long ATIS. Past it the button says "Kokoro didn't answer in N s" (a 504), then the Chart leaves the server alone for 30 s, doubling up to 5 min, and answers at once "The speech server isn't answering; trying again in N s" (a 503). | 120 s | 5-300 s | `speech.timeout` |
+| Test | Plays the first airport's weather in your browser, to check that speech works. It asks the server even while the Chart is leaving it alone, so you can try right after restarting the server. The Pronunciation page's speaker does the same. | | | |
 
 ### Access
 

@@ -55,7 +55,7 @@ Releases are named by the date they're made: `v26.11.07` is November 7, 2026, an
 
 ## Getting help
 
-- Start with [Troubleshooting](https://github.com/dman776/metarmap2#troubleshooting) in the README: it covers a Chart that isn't running, LEDs that stay dark or show the wrong colors, a blank Micro, and an airport whose pixel is off.
+- Start with [Troubleshooting](https://github.com/dman776/metarmap2#troubleshooting) in the README: it covers a Chart that isn't running, LEDs that stay dark or show the wrong colors, a blank Micro, slow downloads or spoken weather (Wi-Fi power saving, which `./install.sh` now turns off), and an airport whose pixel is off.
 - Ask a question or show off your map in [Discussions](https://github.com/dman776/metarmap2/discussions).
 - Report a bug or ask for a feature in [Issues](https://github.com/dman776/metarmap2/issues). It helps to include the version (shown in the web page's header) and any `WARNING` or `ERROR` lines from `metarmap.log` in the `metarmap2` folder on the Pi. Say which piece you mean (the Chart, Web, the Cockpit, Copilot).
 
