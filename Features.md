@@ -46,9 +46,23 @@ Set up in **Config > Physical display**. Wiring: [README, What you need](https:/
 - An airport (ICAO code) for each pixel, in the order the LEDs are wired. A name fills itself in, and you can change it.
 - Move an airport to another pixel, leave a pixel empty, and set how many LEDs the strip has.
 - **Virtual airports**: airports after the strip's last LED, with no pixel of their own. They show on the Map page (in a dashed circle), in Home Assistant, and optionally on the Micro.
+- **Hidden pixels**: a pixel that is wired into the string but shows nothing and is not an airport. It bridges a gap so a string needs no cut, keeps its number, and stays dark in every visualizer, Rainbow and Chase included.
+- **Plan a new chart**: a button that opens the [Chart Planner](#plan-a-new-chart) (below).
 - **Mock METARs** (for developers): with `dev_mode` on, an airport can show a METAR you type in place of the real one.
 
 Set up in **Config > Airports**. More: [README, Setting up your airports](https://github.com/dman776/metarmap2#setting-up-your-airports).
+
+## Plan a new chart
+
+Building a new Chart? The Chart Planner works out how to lay the airports out on your board so the strings of pixels need the fewest cuts.
+
+- **Pick the chart and the airports**: any of the 55 FAA sectionals or the whole-US wall chart, with your current airports, a list you paste, or airports recommended from the METAR stations on the chart.
+- **See the plan on a real map**: drag and zoom it like the Map page, over the FAA sectional, satellite imagery or a street map. The wire is green where it reaches and red where it needs an extension, with the length.
+- **Know what to buy**: a cut list, the join cables, a shopping list, the voltage (5 V or 12 V), the supply and where to feed power, and nearby board sizes that need fewer cuts.
+- **Hidden pixels** can bridge a gap instead of a cut.
+- **Apply it**: put the plan on the Chart that serves the page, after a confirmation, with a timestamped backup of `config.json` and an **Undo**. Or copy the `config.json` airports to another Chart.
+
+Open it from **Config > Airports**. Guide: [Chart Planner](Chart-Planner). More: [README, Plan a new chart](https://github.com/dman776/metarmap2#plan-a-new-chart).
 
 ## MetarMap2 Web, the web UI
 
@@ -128,6 +142,7 @@ The spoken weather is for fun, not for flight planning.
 | [Kokoro Setup](Kokoro-Setup) | Written: run a Kokoro speech server with Docker, uv, or a Proxmox LXC with GPU passthrough |
 | [Visualizers](Visualizers) | Written: what each of the 17 shows, its colors and thresholds, auto-rotate |
 | [Config Reference](Config-Reference) | Written: every setting on the five Config tabs |
+| [Chart Planner](Chart-Planner) | Written: plan the strings and the airports for a new Chart, see the plan on a map, apply it with an Undo |
 | [Cockpit and Copilot](Cockpit-and-Copilot) | Written: the tablet page and the touchscreen beside the Chart |
 | [Home Assistant and API](Home-Assistant-and-API) | Written: the integration and the HTTP API |
 | The web pages | In progress: Home, METARs and Map, page by page |

@@ -12,6 +12,7 @@ MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, We
 - **MetarMap2 Web**: current conditions, a METAR list, and a live map that mirrors the Chart and the Micro, with an airport's weather in plain English, its raw METAR, or the METAR decoded line by line. Optional live aircraft traffic around your airports.
 - **Spoken weather**: read an airport's METAR aloud, or its real ATIS where it publishes one, using a speech server you run yourself (see [Kokoro Setup](Kokoro-Setup)).
 - **Time-of-day dimming and quiet hours**: the pixels dim at sunset, go nearly dark at dusk, and can be switched off overnight.
+- **Chart Planner**: building a new Chart? It lays the airports out on your board so the strings of pixels need the fewest cuts, shows the plan on a real map, lists what to buy and the power you need, and can put the plan on the Chart with a backup and an Undo (see [Chart Planner](Chart-Planner)).
 - **Cockpit and Copilot**: the Cockpit is a page for a tablet in kiosk mode, and MetarMap2 Copilot is a small touchscreen that sits beside the Chart. There is also a Home Assistant integration, and an HTTP API for your own scripts.
 
 **[Features](Features)** has everything MetarMap2 does, area by area. [Product names](Product-Names) explains the five pieces. The README has the same with screenshots: [MetarMap2 on GitHub](https://github.com/dman776/metarmap2#readme).
@@ -23,6 +24,7 @@ MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, We
 | See it work first, with no hardware | [Try it on your computer](https://github.com/dman776/metarmap2#try-it-on-your-computer): runs on a Mac or Linux machine with live METARs, in a few commands |
 | Build one | [What you need](https://github.com/dman776/metarmap2#what-you-need) (a Raspberry Pi, a strip of NeoPixel LEDs, a map), then [Install](https://github.com/dman776/metarmap2#install) |
 | Set up my airports | [Setting up your airports](https://github.com/dman776/metarmap2#setting-up-your-airports) |
+| Plan the strings and the airports for a new Chart | [Chart Planner](Chart-Planner) |
 | Change a setting | [Config Reference](Config-Reference) here, or [Settings](https://github.com/dman776/metarmap2#settings) in the README |
 | Update my Chart | [Updating](https://github.com/dman776/metarmap2#updating), or the Update button on Web's Home page |
 | Hear METARs and ATIS read aloud | [Kokoro Setup](Kokoro-Setup) here, then [Spoken weather](https://github.com/dman776/metarmap2#spoken-weather) and [Spoken ATIS](https://github.com/dman776/metarmap2#spoken-atis) |
@@ -37,6 +39,7 @@ MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, We
 - **[Features](Features)**: everything MetarMap2 does at a glance, with where each is set up.
 - **[Visualizers](Visualizers)**: all 17, with every color and threshold, and auto-rotate.
 - **[Config Reference](Config-Reference)**: every setting on the five Config tabs.
+- **[Chart Planner](Chart-Planner)**: plan the strings for a new Chart, see the plan on a real map, and apply it with a backup and an Undo.
 - **[Cockpit and Copilot](Cockpit-and-Copilot)**: the tablet page and the touchscreen beside the Chart.
 - **[Home Assistant and API](Home-Assistant-and-API)**: control the Chart from Home Assistant or your own scripts.
 - **[Kokoro Setup](Kokoro-Setup)**: run a Kokoro speech server for the spoken weather and ATIS: with Docker, with uv, or in a Proxmox LXC container, including NVIDIA GPU passthrough.

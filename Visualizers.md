@@ -68,10 +68,10 @@ The first 15 give each airport's pixel its own look from its report. They share 
 - **Lightning**: an airport whose METAR has lightning (`LTG`) or a thunderstorm (`TS`, `TSRA`, `VCTS`...) flashes twice, quickly, every 2 seconds over its normal color, in **yellow** or **white**, and the legend lists it. In the **Global** card of **Config > Visualizers**, **Lightning animation** turns it on or off everywhere (on to start with) and **Lightning color** picks the color.
 - **Lightning on the forecasts**: Flight Category Forecast and Precipitation Forecast **don't flash lightning to start with**, since a flash over the changing steps is distracting. Turn on **Lightning on forecasts** (in the **Forecast** card of **Config > Visualizers**; it's only shown while Lightning animation is on) and they flash it too, over all the steps, from the METAR's lightning. Lightning animation still wins: with it off there is no lightning anywhere. The setting is `lightning.forecast`, off by default.
 - **Brightness**: all colors below are at full brightness. The day, dawn-and-dusk and night levels, and quiet hours, apply on top.
-- **Locate**: the Locate button pulses an airport's pixel white over whatever it's showing.
+- **Locate**: the Locate button pulses an airport's pixel white over whatever it's showing. A [hidden pixel](Config-Reference#airports) has no airport, so Locate ignores it.
 - **Virtual airports** (airports with no pixel on the Chart) show on the Map page in the same colors.
 
-**Rainbow** and **Chase** are different: they're "exclusive". Each takes the whole strip, so Locate is paused while one runs (the Cockpit and the Copilot say so).
+**Rainbow** and **Chase** are different: they're "exclusive". Each takes the whole strip, so Locate is paused while one runs (the Cockpit and the Copilot say so). Both leave [hidden pixels](Config-Reference#airports) dark. The **Comet** startup sequence (**Config > Physical display**) is not masked: it runs along every pixel, hidden ones too, because it is there to check the hardware.
 
 ---
 
@@ -338,11 +338,11 @@ Each airport's weather **now** (from the METAR), then as its TAF forecasts it **
 
 ## Rainbow
 
-A rainbow cycling across the **whole strip**, one cycle every 5 seconds. It ignores the airports, so it's a way to see every LED on the strip work. It's exclusive (Locate is paused while it runs), and the Map page's virtual airports show it too.
+A rainbow cycling across the **whole strip**, one cycle every 5 seconds. It ignores the airports, so it's a way to see every pixel on the strip work. The exception is a [hidden pixel](Config-Reference#airports) (a pixel that is wired but not an airport): it stays dark, and the rainbow carries on around it. It's exclusive (Locate is paused while it runs), and the Map page's virtual airports show it too.
 
 ## Chase
 
-**One blue pixel at a time** moves along the strip, a tenth of a second per pixel, then starts over, whatever the length of your strip. The way to check your wiring: if they light in the order you expect, the airports are in the right order (see [Setting up your airports](https://github.com/dman776/metarmap2#setting-up-your-airports)), and if one is dark, check its connection. It's exclusive, and virtual airports stay dark.
+**One blue pixel at a time** moves along the strip, a tenth of a second per pixel, then starts over, whatever the length of your strip. The way to check your wiring: if they light in the order you expect, the airports are in the right order (see [Setting up your airports](https://github.com/dman776/metarmap2#setting-up-your-airports)), and if one is dark, check its connection. A [hidden pixel](Config-Reference#airports) is dark on purpose: the blue pixel takes one step in the dark there, so a pause at a hidden pixel is right. It's exclusive, and virtual airports stay dark.
 
 ---
 

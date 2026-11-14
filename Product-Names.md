@@ -36,5 +36,6 @@ Config has five tabs: **Physical display**, **Visualizers**, **Airports**, **Web
 - [Home](Home) and [Features](Features): what MetarMap2 does, and where to start
 - [Visualizers](Visualizers): what the pixels can show
 - [Config Reference](Config-Reference): every setting
+- [Chart Planner](Chart-Planner): plan the strings and the airports for a new Chart
 - [Cockpit and Copilot](Cockpit-and-Copilot): the tablet page and the touchscreen
 - [Home Assistant and API](Home-Assistant-and-API): controlling the Chart from other software

@@ -131,9 +131,9 @@ For the Flight Category Forecast and Precipitation Forecast visualizers.
 
 ## Airports
 
-![Config, Airports: the pixel list with each pixel's airport, name and Micro switch](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_airports.png)
+![Config, Airports: the pixel list with each pixel's airport, name, Micro switch and Hidden pixel switch (pixels 3 and 7 are hidden)](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_airports.png)
 
-*Config > Airports: the airport on each pixel, in the order the pixels are wired.*
+*Config > Airports: the airport on each pixel, in the order the pixels are wired. Pixels 3 and 7 are hidden pixels.*
 
 The Airports tab is its own page (`/config/airports`). Changes save right away.
 
@@ -148,9 +148,23 @@ The list below them has one row per pixel, in wiring order:
 - **ICAO**: the 3 or 4 character airport code. Leave it empty for a pixel with no airport. A new code fills in the airport's name and fetches its METAR.
 - **Name**: shown next to the code in the Web. If you empty it, the airport's own name is filled in after the next METAR fetch.
 - **Micro**: whether the airport is shown on the Micro.
+- **Hidden**: the **Hidden pixel** switch, for a pixel that is wired into the string but shows nothing and is not an airport. See below.
 - **Move**: move the airport up or down one pixel; the airports in between shift.
 
 Airport rows are not set through `/config/edit`; they use `/config/airports/...` (see `API.md` in the repository). The city used for sunrise and sunset (`geo.city`, default Houston) is not on the page; change it in `config.json` or with `/config/edit/geo.city/<city>`.
+
+### Hidden pixels
+
+A **hidden pixel** bridges a gap in a string so no wire has to be cut: it is wired and keeps its number, but it shows nothing. Switch **Hidden** on for a pixel and its row goes quiet (a "hidden" badge under the number) and its ICAO, Name, Micro and mock METAR are locked. Two rules, and the page shows the Chart's sentence under the row when you break one:
+
+- A pixel that still has an airport cannot be hidden: clear its code first.
+- A hidden pixel cannot be given a code: switch **Hidden** off first.
+
+Hidden pixels stay dark in Rainbow and Chase and Locate ignores them ([Visualizers](Visualizers#rainbow)). They are left out of `/api/status` and `/api/live` like any pixel with no airport, and every other pixel keeps its number ([Home Assistant and API](Home-Assistant-and-API)). The pixels at the end of the last string that you have not used are plain blank rows: leave **Hidden** off for those. The line above the list counts the pixels with an airport, without one, and hidden ("48 with an airport, 2 without (2 hidden)"). In `config.json` a hidden pixel is an airport row with `"skip": true` and an empty code (the key is only written when it is on).
+
+### Plan a new chart
+
+The **Plan a new chart** button above the list opens the [Chart Planner](Chart-Planner): it lays the airports out on a board for the fewest cuts, can plan hidden pixels, and can apply the plan to this Chart with a backup and an Undo.
 
 ---
 

@@ -77,7 +77,7 @@ data:
   airport: KIAH
 ```
 
-The Chart ignores this while an exclusive visualizer (Rainbow or Chase) is running.
+The Chart ignores this while an exclusive visualizer (Rainbow or Chase) is running, and for a [hidden pixel](Config-Reference#airports) (a pixel with no airport).
 
 ### Dashboard example: show the legend
 
@@ -110,6 +110,8 @@ The full contract (every field and endpoint) is in [API.md on GitHub](https://gi
 | `/api/live` | JSON of what the Chart is doing right now (the Map page polls it every second) |
 
 `/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`. `/api/live` also has `speechOk` and `speechError`, how the last spoken clip went (`null` before any clip; `false` with the reason after a failure). Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
+
+A pixel with no airport, including a [hidden pixel](Config-Reference#airports), is left out of `/api/status` and `/api/live`, and every other pixel keeps its number. So Home Assistant, the Cockpit and the Copilot see nothing different when a Chart has hidden pixels. The [Chart Planner](Chart-Planner)'s routes (`/config/planner/...`) are Config routes behind the login, described in [API.md](https://github.com/dman776/metarmap2/blob/master/API.md#chart-planner-auth); they are not part of what Home Assistant or the Copilot use.
 
 ```sh
 curl http://metarmap.local/api/status
