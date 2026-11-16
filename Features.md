@@ -26,7 +26,7 @@ Set up in **Config > Visualizers**, which has a card for each visualizer with se
 - **Dimming by the sun**: the pixels dim at sunset, go nearly dark at dusk, dim again at dawn and return to full brightness at sunrise, using the sun times for your city. You set the day, dawn-and-dusk and night levels.
 - **Quiet hours** (optional): between a start and end time you choose, the pixels go fully dark. The Micro goes blank too, and the Home page mutes sun events that fall inside the window.
 - **Startup sequence** (optional): a short light show along the strip when the Chart starts. With quiet hours on, the same sequence takes the Chart dark when quiet hours begin and lights it up when they end.
-- **Dim while updating**: the pixels fade down for a moment while new METARs download.
+- **Dim while updating**: the pixels fade down while new METARs download, a sign that an update is happening. They keep moving: the fetch runs in the background.
 
 Set up in **Config > Physical display**. More: [README, Settings](https://github.com/dman776/metarmap2#settings).
 

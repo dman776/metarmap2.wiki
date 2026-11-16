@@ -136,7 +136,7 @@ These take effect immediately but are **not saved**: a restart forgets them. (Au
 | `/visualizer/<id>/skip`, `/visualizer/<id>/unskip` | Leave a visualizer out of auto-rotate, or put it back. **Saved** (in `visualizer.auto_rotate.skip`), and answers JSON, unlike the others: `{"id": "wind", "skipped": true, "skip": ["wind"]}`. A 400 with a JSON `reason` (`unknown`, `exclusive` or `last`) when it can't. It doesn't restart the auto-rotate countdown |
 | `/display/on`, `/display/off` | Turn the Micro on or off |
 | `/locate/<pixel>` | Pulse one pixel white (ignored by Rainbow and Chase) |
-| `/fetch` | Fetch METARs now. The request waits until done, up to about 30 seconds |
+| `/fetch` | Fetch METARs now. The request waits until done. If a fetch is already running (the regular one, a retry or a new airport's) it waits up to 20 seconds for it first, so the whole call can take up to about 80 seconds. If that fetch is still running after 20 seconds the answer is HTTP 503 (`A METAR fetch is already running; try again in a moment`) and nothing is fetched |
 
 Except skip and unskip, these return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.
 

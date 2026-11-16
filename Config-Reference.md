@@ -48,7 +48,7 @@ In the tables below, **Applies** is *right away* or *restart*. Defaults come fro
 | Startup sequence | Plays a light show when the Chart starts, and when quiet hours end. When quiet hours begin, the same sequence takes the Chart dark. Turning it on plays it once now. | on | on / off | `led.inittest` | right away |
 | Sequence *(shown while Startup sequence is on)* | Which show to play. Comet runs a rainbow along the strip; the others fade the Chart in to the visualizer from where each airport is. Changing it plays it once now. **Play now** plays it again. | Comet | Comet, Center out, Edges in, Sweep, Radar, Sparkle (`comet`, `center_out`, `edges_in`, `sweep`, `radar`, `sparkle`) | `led.init_sequence` | right away |
 | Sweep direction *(shown while Sequence is Sweep)* | Where Sweep starts on the Chart. W goes west to east. | W | W, NW, N, NE, E, SE, S, SW | `led.init_sweep_from` | right away |
-| Dim while updating | The pixels fade down for a moment while new METARs download, a sign that an update is happening. | on | on / off | `led.dim_on_refresh` | right away |
+| Dim while updating | The pixels fade down while new METARs download, a sign that an update is happening. They keep moving, and a forecast visualizer keeps its step. | on | on / off | `led.dim_on_refresh` | right away |
 
 **Brightness.** The level in use now changes right away; the others take over at their time of day (the Chart works out sunrise and sunset for your city).
 
