@@ -120,6 +120,7 @@ The Copilot has its own web page at **http://metarmap-copilot.local/**, or at it
 
 - **Screen**: a picture of the Copilot's screen, refreshed when you ask or live (about once a second), with **Download PNG**.
 - **Firmware**: the installed and available versions, the update channel and branch, **Check now** and **Install**.
+- **Maps on the network**: the same list as the globe on the startup screen (see *Several maps* below). **Find maps** scans the network once (about 3 seconds, and only when you press it), then lists each Chart that announces itself with its name, its address (`host:port`) and its version, the one in use marked **In use**. Click another to switch the Copilot to it at once, with no Save and no restart. Only a map the scan found can be picked here; for any other Chart, type its address in **Settings**.
 - **Settings**: the Wi-Fi network and password and the Chart's address and port. **Save and restart** restarts the Copilot with them. The status light's brightness is here too, and **Sounds** (on at first), which covers the airplane chime and the pops, not the touch click.
 - **Remote control (for screenshots)**, off at first: see *Remote control* below.
 - **Log**: the latest part of the Copilot's log, which you can follow live or download. It starts with why the last run ended (power-on, software restart, panic, task watchdog, brownout) and, after a crash, the crash's task and backtrace.
@@ -131,6 +132,12 @@ Live control of the Chart stays on the touchscreen, the Web and the Cockpit.
 With **Remote control (for screenshots)** on, a script that has the page's login can show the Copilot's screens and take PNGs of them over HTTP (`GET /api/ui/state`, `POST /api/ui/show`, `/api/ui/card` and `/api/ui/visualizer`; the repository's `tools/shoot.py` does it for you). It really acts: switching a visualizer, locating an airport and playing AWOS or ATIS work on the Chart and the speaker. It is off until you turn it on, and the checkbox refuses to turn on while the web password is still the default `map`, so change the password first.
 
 Whatever the setting, every POST to the Copilot's web server needs the header `X-Copilot: 1` (its own page sends it), and the address in the request must be the Copilot's IP or `metarmap-copilot.local`. A name your router gives it, such as `metarmap-copilot.lan`, is refused, so use the IP. The details are in the [metarmap2_remote README](https://github.com/dman776/metarmap2_remote#screenshots-over-http).
+
+### Several maps
+
+With more than one Chart on the network, the Copilot can switch between them. Tap the logo, then the **globe** at the top left of the startup screen. **Maps on the network** scans for about 3 seconds, then lists each Chart that announces itself: its name, its address and its version. The one in use is lit and says **In use**. Tap another to switch to it at once, with no restart. The Copilot saves the choice as the Chart's address (the web page's **Settings** show it), and keeps it through restarts and firmware updates. A Copilot with no Chart address set looks for one itself the first time it's on Wi-Fi: it uses a single Chart it finds, and opens this list if it finds several.
+
+A Chart appears in the list only when it has network discovery installed. If one is missing, update it, then tap **Install network discovery** on its Home page. Any other Chart still works if you type its address in **Settings** on the Copilot's web page.
 
 ### The status light
 
