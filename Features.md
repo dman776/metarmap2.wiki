@@ -80,6 +80,10 @@ The Config pages ask for a login. Every setting takes effect right away; none ne
 
 More: [README, Screenshots](https://github.com/dman776/metarmap2#screenshots).
 
+![An airport's popup on the Map page, on its Decoded tab: the report line by line, with the variable ceiling, pressure tendency and precipitation totals](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/map_decoded_tab.jpg)
+
+*The Decoded tab of an airport's popup on the Map page.*
+
 ## Cockpit and Copilot
 
 - **MetarMap2 Cockpit** (the `/remote` page): laid out for an iPad in kiosk mode (add it to the Home Screen to run it full screen; it has its own icon there). A **Visualizer** tab to pick a visualizer and see the legend, with auto-rotate and brightness controls; a **Map** tab; and an **Info** tab with every airport and a **Locate | AWOS | ATIS** selector for what a tap does.
@@ -98,6 +102,10 @@ The Chart can read an airport's weather aloud, through a speech server you run o
 - **Speech servers**: Piper (in Home Assistant) or Kokoro (Kokoro-FastAPI). A slow or stuck server ends in a clear message instead of a long wait (the **Time limit** setting, 120 s at first), and the Chart then leaves it alone for a short while.
 
 Set up in **Config > System > Spoken weather**. Guides: [Kokoro Setup](Kokoro-Setup). More: [README, Spoken weather](https://github.com/dman776/metarmap2#spoken-weather) and [Spoken ATIS](https://github.com/dman776/metarmap2#spoken-atis).
+
+![The METARs page reading an ATIS: the panel at the bottom shows each line as the FAA wrote it, then as it is said, with the line being read lit](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/atis_read_along.png)
+
+*Read along: the ATIS line by line, the one being read lit.*
 
 ## Automation and integrations
 

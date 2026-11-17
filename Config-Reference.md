@@ -14,6 +14,8 @@ Open the Web (for example `http://metarmap.local`) and choose **Config**. It ask
 
 **Changes save as you make them.** There is no Save button. Most changes take effect on the Chart straight away. A few say **Restart** next to the label: when you change one, a banner appears at the top with **Restart now**, because the Chart only reads that setting when it starts.
 
+![Config with the restart banner after a Restart-tagged setting (here Color order) is changed: "Some changes take effect after the map restarts" and Restart now](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_restart_banner.png)
+
 ## Setting a value from the command line
 
 Every setting has a key. The page and the URL do the same thing:
@@ -206,6 +208,8 @@ The System tab has three cards: Software, Spoken weather and Access. (The Softwa
 
 ### Software
 
+![Config, System, Software: the running version, Check now, Update to and Install a release](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_system_software.png)
+
 | Label | What it does | Default | Choices | Key |
 |---|---|---|---|---|
 | Running v... | The version the Chart is running, with the update status ("Up to date", "v... is available", "Not checked for updates yet", or why GitHub could not be reached) and the running commit. **Check now** asks GitHub right away. | | | |
@@ -218,6 +222,8 @@ The System tab has three cards: Software, Spoken weather and Access. (The Softwa
 ### Spoken weather
 
 Airports' METARs read aloud, as an AWOS reads them: the Cockpit's Info tab, the AWOS buttons on the METARs page, and `/api/speak/<code>.audio`. A speech server on another computer does the speaking; the Chart keeps each recording until the next METAR. To set up a Kokoro server see [Kokoro setup](Kokoro-Setup). Changes apply right away. Asking for the same text twice at once makes one recording.
+
+![Config, System, Spoken weather: Enable speech, the Kokoro speech server, voice, speed, time limit, Pronunciation, Spoken ATIS and Test](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_system_spoken_weather.png)
 
 | Label | What it does | Default | Choices | Key |
 |---|---|---|---|---|
@@ -234,7 +240,11 @@ Airports' METARs read aloud, as an AWOS reads them: the Cockpit's Info tab, the 
 | Time limit | The most time a speech server has to make one clip, connecting and reading included. A Kokoro without a GPU may need more for a long ATIS. Past it the button says "Kokoro didn't answer in N s" (a 504), then the Chart leaves the server alone for 30 s, doubling up to 5 min, and answers at once "The speech server isn't answering; trying again in N s" (a 503). | 120 s | 5-300 s | `speech.timeout` |
 | Test | Plays the first airport's weather in your browser, to check that speech works. It asks the server even while the Chart is leaving it alone, so you can try right after restarting the server. The Pronunciation page's speaker does the same. | | | |
 
+![The Pronunciation page: words said another way, the words read as written, and Try it with an airport's ATIS line by line](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_pronunciation.png)
+
 ### Access
+
+![Config, System, Access: map name, announce on the network, the web UI login and the Wi-Fi network](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_system_access.png)
 
 | Label | What it does |
 |---|---|

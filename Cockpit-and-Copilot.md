@@ -46,6 +46,8 @@ The Cockpit is built to work in the Safari of older iPads too. Its spacing works
 
 This is the Web's live Map page inside the Cockpit, with pixels that mirror the Chart over a sectional, satellite or radar background. Tap an airport for its popup. With spoken weather on, the popup's **Listen** tab plays the airport's AWOS, and its ATIS where it publishes one. Leaving the Map tab stops it.
 
+![The Cockpit's Map tab: the map with the background switcher, Live traffic, the visualizer name between arrows and the Micro's copy](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_map.jpg)
+
 ### The Info tab: locate an airport, hear its AWOS or ATIS
 
 ![The Cockpit's Info tab: a button for each airport with its flight category's dot, and the search box](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_info.png)
