@@ -35,7 +35,7 @@ In the tables below, **Applies** is *right away* or *restart*. Defaults come fro
 
 ## Physical display
 
-![Config, Physical display: the Chart pixels (data pin, color order, brightness) and the Micro](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_physical_display.png)
+![Config, Physical display: the Chart pixels (data pin, color order, startup sequence, brightness, quiet hours) and the Micro](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_physical_display.png)
 
 *Config > Physical display: the Chart pixels card (data pin, color order, startup sequence, brightness, quiet hours) and the Micro card.*
 
@@ -85,7 +85,7 @@ Which airports the Micro shows is chosen on the Airports tab.
 
 ## Visualizers
 
-![Config, Visualizers: the global settings, auto-rotate and the forecast options](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_visualizers.png)
+![Config, Visualizers: the Global, Flight Category, Forecast and TFR sections](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_visualizers.png)
 
 *Config > Visualizers: the Global card (default visualizer, missing data blink, lightning, auto-rotate) and the cards below it.*
 
@@ -172,7 +172,7 @@ The **Plan a new chart** button above the list opens the [Chart Planner](Chart-P
 
 (Called "Virtual map" in older versions.)
 
-![Config, Web map: background, chart type, sectional chart and starting view](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_web_map.png)
+![Config, Web map: background, chart type, sectional chart and starting view, then the Live traffic section](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_web_map.png)
 
 *Config > Web map: how the Web's Map page looks and where it opens. The screenshot's file name still says "virtual map".*
 
