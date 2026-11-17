@@ -76,7 +76,7 @@ Open the Chart's address in any browser (`http://metarmap.local`).
 | **Config** | All the settings, in five tabs: Physical display, Visualizers, Airports, Web map, and System |
 | **Cockpit** (`/remote`) | A remote control for a tablet in kiosk mode: see below |
 
-The Config pages ask for a login. Every setting takes effect right away; none needs a restart. [Config Reference](Config-Reference) lists every setting.
+The Config pages ask for a login. Most settings take effect right away. The few tagged **Restart** in Config (the data pin and the color order, and the number of pixels) wait for a restart: a banner offers **Restart now**. [Config Reference](Config-Reference) lists every setting.
 
 More: [README, Screenshots](https://github.com/dman776/metarmap2#screenshots).
 
