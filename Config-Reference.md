@@ -172,7 +172,7 @@ The **Plan a new chart** button above the list opens the [Chart Planner](Chart-P
 
 (Called "Virtual map" in older versions.)
 
-![Config, Web map: background, chart type, sectional chart and starting view](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_virtual_map.png)
+![Config, Web map: background, chart type, sectional chart and starting view](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_web_map.png)
 
 *Config > Web map: how the Web's Map page looks and where it opens. The screenshot's file name still says "virtual map".*
 
