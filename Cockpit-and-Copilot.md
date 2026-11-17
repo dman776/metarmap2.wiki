@@ -48,7 +48,7 @@ This is the Web's live Map page inside the Cockpit, with pixels that mirror the 
 
 ### The Info tab: locate an airport, hear its AWOS or ATIS
 
-![The Cockpit's Info tab: a button for each airport with its flight category's dot, and the search box](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_locator.png)
+![The Cockpit's Info tab: a button for each airport with its flight category's dot, and the search box](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_info.png)
 
 *With spoken weather on, the Locate, AWOS and ATIS choices show above the airports.*
 
