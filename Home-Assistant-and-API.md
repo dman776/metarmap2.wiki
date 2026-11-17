@@ -108,6 +108,7 @@ The full contract (every field and endpoint) is in [API.md on GitHub](https://gi
 |---|---|
 | `/api/status` | JSON snapshot: software version, brightness, the running visualizer (with its legend), the list of all visualizers, saved config values, and every airport with its flight category and METAR details. This is what Home Assistant uses |
 | `/api/live` | JSON of what the Chart is doing right now (the Map page polls it every second) |
+| `/api/version` | The software version and the commit as JSON (`{"version": "26.11.12", "commit": "682f7e9"}`; `commit` is 7 characters, or `null` without git info), no login, never cached. Every web page checks it when you return to it and about every 5 minutes, and reloads when either differs |
 
 `/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`. `/api/live` also has `speechOk` and `speechError`, how the last spoken clip went (`null` before any clip; `false` with the reason after a failure). Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
 

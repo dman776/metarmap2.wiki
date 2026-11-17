@@ -23,6 +23,10 @@ To run the Cockpit full screen like an app, open it in Safari, tap **Share**, th
 
 If you added the Cockpit to your Home Screen before version 26.11.10, its icon stays a blank page thumbnail. Remove it and add it again to get the plane.
 
+### Updates reach the page by themselves
+
+Every MetarMap2 web page, the Cockpit included, checks the Chart's version when you come back to it (switch back to the app or Safari tab) and about every 5 minutes while it is open. If the Chart was updated, the page reloads itself, so a Home Screen app on an iPhone or iPad picks up a new version without being closed and reopened. That includes a branch install that keeps the same version number. A page never reloads while you are typing in a text field.
+
 ### Older iPads
 
 The Cockpit is built to work in the Safari of older iPads too. Its spacing works on Safari before 14.1. Since 26.11.10, the Map tab's background (the sectional, satellite or radar) shows again on older Safari, and the Info tab's buttons are no longer covered by the airports.
