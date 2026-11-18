@@ -107,10 +107,11 @@ The full contract (every field and endpoint) is in [API.md on GitHub](https://gi
 | Endpoint | What you get |
 |---|---|
 | `/api/status` | JSON snapshot: software version, brightness, the running visualizer (with its legend), the list of all visualizers, saved config values, and every airport with its flight category and METAR details. This is what Home Assistant uses |
-| `/api/live` | JSON of what the Chart is doing right now (the Map page polls it every second) |
+| `/api/live` | JSON of what the Chart is doing right now (the Map page polls it every second). The JSON is compact, and `/api/live` and `/api/status` are gzipped when the request has `Accept-Encoding: gzip` |
 | `/api/version` | The software version and the commit as JSON (`{"version": "26.11.12", "commit": "682f7e9"}`; `commit` is 7 characters, or `null` without git info), no login, never cached. Every web page checks it when you return to it and about every 5 minutes, and reloads when either differs |
+| `/api/icon/<name>` | A visualizer's icon (e.g. `/api/icon/hourglass`) as a 20x20 mask, 400 bytes, for a client that draws it in its own colors |
 
-`/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`. `/api/live` also has `speechOk` and `speechError`, how the last spoken clip went (`null` before any clip; `false` with the reason after a failure). Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
+`/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`, its `icon` name and an `iconRev` that changes only when that icon's drawing does (so a client that saved an icon from `/api/icon/<name>` knows when to fetch it again). `/api/live` also has `speechOk` and `speechError`, how the last spoken clip went (`null` before any clip; `false` with the reason after a failure). Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
 
 A pixel with no airport, including a [hidden pixel](Config-Reference#airports), is left out of `/api/status` and `/api/live`, and every other pixel keeps its number. So Home Assistant, the Cockpit and the Copilot see nothing different when a Chart has hidden pixels. The [Chart Planner](Chart-Planner)'s routes (`/config/planner/...`) are Config routes behind the login, described in [API.md](https://github.com/dman776/metarmap2/blob/master/API.md#chart-planner-auth); they are not part of what Home Assistant or the Copilot use.
 
@@ -136,7 +137,7 @@ These take effect immediately but are **not saved**: a restart forgets them. (Au
 | `/visualizer/auto_rotate/on`, `/visualizer/auto_rotate/off` | Auto-rotate |
 | `/visualizer/<id>/skip`, `/visualizer/<id>/unskip` | Leave a visualizer out of auto-rotate, or put it back. **Saved** (in `visualizer.auto_rotate.skip`), and answers JSON, unlike the others: `{"id": "wind", "skipped": true, "skip": ["wind"]}`. A 400 with a JSON `reason` (`unknown`, `exclusive` or `last`) when it can't. It doesn't restart the auto-rotate countdown |
 | `/display/on`, `/display/off` | Turn the Micro on or off |
-| `/locate/<pixel>` | Pulse one pixel white (ignored by Rainbow and Chase) |
+| `/locate/<pixel>` | Pulse one pixel white, once (about a second); the other pixels keep animating, the pixel returns to its own look, and the request returns when the pulse is over. A second locate of the same pixel takes over. Ignored by Rainbow and Chase and for hidden pixels |
 | `/fetch` | Fetch METARs now. The request waits until done. If a fetch is already running (the regular one, a retry or a new airport's) it waits up to 20 seconds for it first, so the whole call can take up to about 80 seconds. If that fetch is still running after 20 seconds the answer is HTTP 503 (`A METAR fetch is already running; try again in a moment`) and nothing is fetched |
 
 Except skip and unskip, these return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.

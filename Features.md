@@ -8,9 +8,9 @@ New here? [Home](Home) has a "where to start" table by goal, and [Product names]
 
 One pixel (one LED on the strip) per airport shows its current weather, fetched from [aviationweather.gov](https://aviationweather.gov) about every 10 minutes.
 
-- **17 visualizers** decide what the pixels show. Pick one on the Home page, or let the Chart rotate through them.
+- **18 visualizers** decide what the pixels show. Pick one on the Home page, or let the Chart rotate through them.
   - *Weather:* Flight Category (VFR green, MVFR blue, IFR red, LIFR purple), Wind, Wind Gusts, Wind Direction, Pressure, Precipitation, Temperature, Visibility, Density Altitude, Ceiling, Dewpoint Spread (fog risk)
-  - *Hazards:* Advisories (the AIRMET over each airport: IFR, mountain obscuration, turbulence, wind shear, strong wind or icing, with SIGMETs such as thunderstorms blinking on top) and TFR (temporary flight restrictions in or near each airport, by type)
+  - *Hazards:* Advisories (the AIRMET over each airport: IFR, mountain obscuration, turbulence, wind shear, strong wind or icing, with SIGMETs such as thunderstorms blinking on top) and TFR (temporary flight restrictions in or near each airport, by type), and FAA Delays (each airport's worst status on the FAA's NAS Status: closed, ground stop, or a delay by its length). Click an airport the FAA lists on the Map page and its Summary tab says why.
   - *Forecast:* Flight Category Forecast and Precipitation Forecast. Every airport steps through its weather now and as its TAF forecasts it 3, 6 and 12 hours ahead, fading from one step to the next, all airports together. A step indicator on the Map page, Home, the Cockpit and the Micro shows which step is lit. An airport with no TAF shows a dim white for the forecast steps.
   - *Patterns:* Rainbow, and Chase (lights each pixel in turn: the way to check your wiring order)
 - **Auto-rotate** cycles through them on a timer. You choose which to skip (in Config, or by pressing and holding a visualizer on the Cockpit or the Copilot), and it can skip any that would show nothing, such as Precipitation on a dry day.
@@ -72,7 +72,7 @@ Open the Chart's address in any browser (`http://metarmap.local`).
 |---|---|
 | **Home** | Current conditions, the visualizer picker (with the legend and, for a forecast visualizer, its step), a **Fetch METARs** button that counts down to the next fetch, and the Update and Restart buttons |
 | **METARs** | Every airport's METAR with its flight category, filters and search, and buttons to **Locate** an airport, hear its **AWOS**, or hear its **ATIS** |
-| **Map** | A live map that mirrors the Chart, with a copy of the Micro, over an FAA chart, satellite imagery or live radar. Click an airport for its weather in plain English, its raw METAR, or the METAR decoded line by line. It draws wind barbs for the wind visualizers, the AIRMET and TFR areas for those visualizers, and optionally live aircraft traffic around your airports (from [adsb.fi](https://adsb.fi/)). It can go fullscreen. |
+| **Map** | A live map that mirrors the Chart, with a copy of the Micro, over an FAA chart, satellite imagery or live radar. Click an airport for its weather in plain English, its raw METAR, or the METAR decoded line by line. It draws wind barbs for the wind visualizers, the AIRMET and TFR areas for those visualizers, and optionally live aircraft traffic around your airports (from [adsb.fi](https://adsb.fi/)). It can go fullscreen. The visualizer's name between the arrows opens a grid of icons to pick any visualizer. |
 | **Config** | All the settings, in five tabs: Physical display, Visualizers, Airports, Web map, and System |
 | **Cockpit** (`/remote`) | A remote control for a tablet in kiosk mode: see below |
 
@@ -86,7 +86,7 @@ More: [README, Screenshots](https://github.com/dman776/metarmap2#screenshots).
 
 ## Cockpit and Copilot
 
-- **MetarMap2 Cockpit** (the `/remote` page): laid out for an iPad in kiosk mode (add it to the Home Screen to run it full screen; it has its own icon there). A **Visualizer** tab to pick a visualizer and see the legend, with auto-rotate and brightness controls; a **Map** tab; and an **Info** tab with every airport and a **Locate | AWOS | ATIS** selector for what a tap does.
+- **MetarMap2 Cockpit** (the `/remote` page): laid out for an iPad in kiosk mode (add it to the Home Screen to run it full screen; it has its own icon there). A **Visualizer** tab to pick a visualizer and see the legend, with auto-rotate and brightness controls; a **Map** tab (with the same visualizer picker as the Map page); and an **Info** tab with every airport and a **Locate | AWOS | ATIS** selector for what a tap does.
 - **MetarMap2 Copilot**: [metarmap2_remote](https://github.com/dman776/metarmap2_remote) is the firmware for a small 2.8" ESP32-S3 touchscreen that sits beside the Chart and works like the Cockpit, with a speaker for the spoken weather. A status light on the back glows on the wall behind it so you can tell its state from across the room (blue joining Wi-Fi, red when the Chart stops answering, yellow while a firmware update installs). It can switch between Charts on the network (the globe on its startup screen). It updates itself from GitHub releases, and can install any older release too (**Pick release**).
 
 More: [Cockpit and Copilot](Cockpit-and-Copilot), and [README, Cockpit](https://github.com/dman776/metarmap2#cockpit).
@@ -135,6 +135,7 @@ You don't need a Raspberry Pi, LEDs or a Micro to try MetarMap2. On a Mac or Lin
 |---|---|
 | METARs, and the AIRMETs and SIGMETs | [aviationweather.gov](https://aviationweather.gov) |
 | TFRs | The FAA's TFR list |
+| Airport closures, ground stops and delays | The FAA's [NAS Status](https://nasstatus.faa.gov/) |
 | Live aircraft traffic | [adsb.fi](https://adsb.fi/)'s open data (personal, non-commercial use) |
 | ATIS | [atis.info](https://atis.info), an unofficial copy of the FAA's digital ATIS |
 | Sunrise and sunset | Calculated for the city you choose |
@@ -148,7 +149,7 @@ The spoken weather is for fun, not for flight planning.
 |---|---|
 | [Product names](Product-Names) | Written: the Chart, Micro, Web, the Cockpit and Copilot |
 | [Kokoro Setup](Kokoro-Setup) | Written: run a Kokoro speech server with Docker, uv, or a Proxmox LXC with GPU passthrough |
-| [Visualizers](Visualizers) | Written: what each of the 17 shows, its colors and thresholds, auto-rotate |
+| [Visualizers](Visualizers) | Written: what each of the 18 shows, its colors and thresholds, auto-rotate |
 | [Config Reference](Config-Reference) | Written: every setting on the five Config tabs |
 | [Chart Planner](Chart-Planner) | Written: plan the strings and the airports for a new Chart, see the plan on a map, apply it with an Undo |
 | [Cockpit and Copilot](Cockpit-and-Copilot) | Written: the tablet page and the touchscreen beside the Chart |

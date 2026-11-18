@@ -8,7 +8,7 @@ MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, We
 
 ## What it does
 
-- **Visualizers**: show flight category, wind, gusts, wind direction, temperature, pressure, precipitation, visibility, density altitude, ceiling, dewpoint spread, AIRMETs and SIGMETs, or TFRs on the pixels. Flight Category Forecast and Precipitation Forecast step every airport through now and the forecast 3, 6 and 12 hours ahead. Switch between them on the web page, or let the Chart rotate through them.
+- **Visualizers**: show flight category, wind, gusts, wind direction, temperature, pressure, precipitation, visibility, density altitude, ceiling, dewpoint spread, AIRMETs and SIGMETs, TFRs, or each airport's FAA status (closed, ground stop, delay) on the pixels. Flight Category Forecast and Precipitation Forecast step every airport through now and the forecast 3, 6 and 12 hours ahead. Switch between them on the web page, or let the Chart rotate through them.
 - **MetarMap2 Web**: current conditions, a METAR list, and a live map that mirrors the Chart and the Micro, with an airport's weather in plain English, its raw METAR, or the METAR decoded line by line. Optional live aircraft traffic around your airports.
 - **Spoken weather**: read an airport's METAR aloud, or its real ATIS where it publishes one, using a speech server you run yourself (see [Kokoro Setup](Kokoro-Setup)).
 - **Time-of-day dimming and quiet hours**: the pixels dim at sunset, go nearly dark at dusk, and can be switched off overnight.
@@ -37,7 +37,7 @@ MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, We
 
 - **[Product names](Product-Names)**: the Chart, Micro, Web, the Cockpit and Copilot, and how they fit together.
 - **[Features](Features)**: everything MetarMap2 does at a glance, with where each is set up.
-- **[Visualizers](Visualizers)**: all 17, with every color and threshold, and auto-rotate.
+- **[Visualizers](Visualizers)**: all 18, with every color and threshold, and auto-rotate.
 - **[Config Reference](Config-Reference)**: every setting on the five Config tabs.
 - **[Chart Planner](Chart-Planner)**: plan the strings for a new Chart, see the plan on a real map, and apply it with a backup and an Undo.
 - **[Cockpit and Copilot](Cockpit-and-Copilot)**: the tablet page and the touchscreen beside the Chart.

@@ -1,6 +1,6 @@
 # Visualizers
 
-A **visualizer** is a way of showing the weather on the Chart's pixels (the light at each airport). MetarMap2 has 17: 15 weather visualizers and 2 patterns. One is on at a time: the pixels show it, the Web's Map page mirrors it, and the legend on every page explains its colors. Switch between them whenever you like, or let the Chart rotate through them.
+A **visualizer** is a way of showing the weather on the Chart's pixels (the light at each airport). MetarMap2 has 18: 15 weather visualizers, FAA Delays (the FAA's airport status) and 2 patterns. One is on at a time: the pixels show it, the Web's Map page mirrors it, and the legend on every page explains its colors. Switch between them whenever you like, or let the Chart rotate through them.
 
 This page lists them all, with every color and threshold. For where the settings are, see [Features](Features) and the [Config reference](Config-Reference); for what Chart, Micro, Web, Cockpit and Copilot mean, see [Product names](Product-Names).
 
@@ -21,17 +21,18 @@ This page lists them all, with every color and threshold. For where the settings
 | 10 | [Dewpoint Spread](#dewpoint-spread) | Fog risk | `dewpoint_spread` |
 | 11 | [Advisories](#advisories) | The AIRMET or SIGMET over each airport | `advisories` |
 | 12 | [TFR](#tfr) | Temporary flight restrictions in or near each airport | `tfr` |
-| 13 | [Flight Category Forecast](#flight-category-forecast) | The flight category now, then as the TAF forecasts it 3, 6 and 12 hours ahead | `flight_category_forecast` |
-| 14 | [Precipitation Forecast](#precipitation-forecast) | The weather now, then as the TAF forecasts it 3, 6 and 12 hours ahead | `precipitation_forecast` |
-| 15 | [Rainbow](#rainbow) | A rainbow across the whole strip | `rainbow` |
-| 16 | [Chase](#chase) | One pixel at a time along the strip | `chase` |
+| 13 | [FAA Delays](#faa-delays) | Each airport's worst status on the FAA's NAS Status: closed, ground stop or delay | `faa_delays` |
+| 14 | [Flight Category Forecast](#flight-category-forecast) | The flight category now, then as the TAF forecasts it 3, 6 and 12 hours ahead | `flight_category_forecast` |
+| 15 | [Precipitation Forecast](#precipitation-forecast) | The weather now, then as the TAF forecasts it 3, 6 and 12 hours ahead | `precipitation_forecast` |
+| 16 | [Rainbow](#rainbow) | A rainbow across the whole strip | `rainbow` |
+| 17 | [Chase](#chase) | One pixel at a time along the strip | `chase` |
 
-The number and the id are what the [API](https://github.com/dman776/metarmap2/blob/master/API.md) and Home Assistant use. The id never changes; the number moves if a visualizer is added before it (the two forecast visualizers moved Rainbow from 13 to 15 and Chase from 14 to 16), so scripts should use the id.
+The number and the id are what the [API](https://github.com/dman776/metarmap2/blob/master/API.md) and Home Assistant use. The id never changes; the number moves if a visualizer is added before it (the two forecast visualizers moved Rainbow from 13 to 15 and Chase from 14 to 16, and FAA Delays then moved them to 16 and 17), so scripts should use the id.
 
 ## Choosing one
 
-- **On the Web:** the Home page's visualizer picker.
-- **On the Cockpit** (the kiosk page at `/remote`): its **Visualizer** tab.
+- **On the Web:** the Home page's visualizer picker. On the Map page, the arrows step to the previous or next one, and the name between them opens a grid of icon tiles to pick any (also in fullscreen).
+- **On the Cockpit** (the kiosk page at `/remote`): its **Visualizer** tab, or the name between the arrows on its **Map** tab.
 - **On the Copilot** (the ESP32 touchscreen): a chip for each visualizer on its Chart panel.
 
 More on the last two in [Cockpit and Copilot](Cockpit-and-Copilot).
@@ -61,14 +62,14 @@ The Micro (the small OLED screen) normally shows each airport in turn. Set **Mic
 
 ## What every weather visualizer shares
 
-The first 15 give each airport's pixel its own look from its report. They share these behaviors:
+The 15 weather visualizers (all but FAA Delays, Rainbow and Chase) give each airport's pixel its own look from its report. They share these behaviors:
 
 - **Missing data**: an airport whose report lacks what the visualizer shows (no wind in the Wind visualizer, say) blinks **red**, slowly (a 2-second cycle). Turn **Missing data blink** off and it stays dark instead.
 - **No METAR**: an airport with no recent report has its pixel off. It hasn't reported in the last 5 hours, or its code is wrong. The METARs page shows which airports have no data.
-- **Lightning**: an airport whose METAR has lightning (`LTG`) or a thunderstorm (`TS`, `TSRA`, `VCTS`...) flashes twice, quickly, every 2 seconds over its normal color, in **yellow** or **white**, and the legend lists it. In the **Global** card of **Config > Visualizers**, **Lightning animation** turns it on or off everywhere (on to start with) and **Lightning color** picks the color.
+- **Lightning**: an airport whose METAR has lightning (`LTG`) or a thunderstorm (`TS`, `TSRA`, `VCTS`...) flashes twice, quickly, every 2 seconds over its normal color, in **yellow** or **white**, and the legend lists it. Advisories, TFR and FAA Delays don't flash it: they aren't about the weather at the airport, and a flash would hide a TFR or a ground stop. In the **Global** card of **Config > Visualizers**, **Lightning animation** turns it on or off everywhere (on to start with) and **Lightning color** picks the color.
 - **Lightning on the forecasts**: Flight Category Forecast and Precipitation Forecast **don't flash lightning to start with**, since a flash over the changing steps is distracting. Turn on **Lightning on forecasts** (in the **Forecast** card of **Config > Visualizers**; it's only shown while Lightning animation is on) and they flash it too, over all the steps, from the METAR's lightning. Lightning animation still wins: with it off there is no lightning anywhere. The setting is `lightning.forecast`, off by default.
 - **Brightness**: all colors below are at full brightness. The day, dawn-and-dusk and night levels, and quiet hours, apply on top.
-- **Locate**: the Locate button pulses an airport's pixel white over whatever it's showing. A [hidden pixel](Config-Reference#airports) has no airport, so Locate ignores it.
+- **Locate**: the Locate button pulses an airport's pixel white over whatever it's showing, once (about a second), while the other pixels keep animating; the pixel then returns to its own look. A [hidden pixel](Config-Reference#airports) has no airport, so Locate ignores it.
 - **Virtual airports** (airports with no pixel on the Chart) show on the Map page in the same colors.
 
 **Rainbow** and **Chase** are different: they're "exclusive". Each takes the whole strip, so Locate is paused while one runs (the Cockpit and the Copilot say so). Both leave [hidden pixels](Config-Reference#airports) dark. The **Comet** startup sequence (**Config > Physical display**) is not masked: it runs along every pixel, hidden ones too, because it is there to check the hardware.
@@ -269,7 +270,7 @@ A **SIGMET** takes over: the pixel **blinks fast, bright and dim, in its hazard'
 | 🟡 Yellow | Severe turbulence or mountain wave |
 | 🟠 Orange | Volcanic ash, dust or a sand storm |
 
-Missing: the G-AIRMETs haven't loaded yet, or the airport's position isn't known.
+Waiting: until the first G-AIRMETs and SIGMETs arrive, every airport slowly breathes dim white (a failed first fetch is tried again every minute). Missing: an airport whose position isn't known blinks slowly red (off with **Missing data blink** off).
 
 ## TFR
 
@@ -291,7 +292,30 @@ The temporary flight restriction each airport is in or near, from the FAA's TFR 
 | Breathing | A TFR **starting within 24 hours** |
 | Dim white | No TFR within that distance |
 
-Missing: the TFR list hasn't loaded yet, or the airport's position isn't known. The Map page draws the TFR areas.
+Waiting: until the first TFR list arrives, every airport slowly breathes dim white. Missing: an airport whose position isn't known blinks slowly red (off with **Missing data blink** off). The Map page draws the TFR areas.
+
+## FAA Delays
+
+Each airport's worst status on the FAA's [NAS Status](https://nasstatus.faa.gov/) right now.
+
+| Color | Status |
+|---|---|
+| Magenta | **Closed** (a full closure, between its NOTAM's start and end) |
+| 🔴 Red, blinking (bright and dim) | **Ground stop** |
+| 🟡 Yellow | **Delay** under 30 minutes |
+| 🟠 Orange | **Delay** of 30 to 59 minutes |
+| 🔴 Red | **Delay** of an hour or more |
+| Dim white | No delay |
+| Slow dim white breath | Waiting for the FAA's first status |
+| 🔴 Slow red blink | A status the Chart can't read for that airport (off with **Missing data blink** off) |
+| Off | No METAR for the airport |
+
+- **Minutes**: a Ground Delay Program's average delay, or the middle of an arrival or departure delay's range.
+- **Only full closures count**: a NOTAM that closes an airport only to some aircraft (`TO NON SKED`, `EXC` or `PPR`, such as LAX, SAN and LAS closed to transient general aviation) is left out.
+- **Fetching**: the status is fetched in the background every 5 minutes, and the pixels are redrawn only when something changed.
+- **US airports only**: the FAA names airports by its own id (SAN, HNL). The Chart matches them to your airports through its station lookup, so Hawaii, Alaska and the territories match once it has run. An airport the FAA doesn't list (outside the US, say) is dim white, as with no delay.
+- **Waiting**: before the first status arrives, every airport slowly breathes dim white ("Waiting for the FAA status"). A failed first fetch is tried again every minute.
+- **The Map page's popup**: click an airport the FAA lists as closed, under a ground stop or delayed, and its **Summary** tab starts with a line such as "Closed by the FAA until 14 Nov 22:30Z", then the FAA's own text (a closure's NOTAM, or the reason for a ground stop or delay, such as "thunderstorms"). It shows with any visualizer.
 
 ## What the forecast visualizers share
 
