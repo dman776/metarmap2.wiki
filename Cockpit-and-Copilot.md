@@ -124,6 +124,8 @@ There's no login on this page, since you have to be at the Copilot to use it. If
 
 The Copilot has its own web page at **http://metarmap-copilot.local/**, or at its IP address (the startup screen shows it as "Settings: http://..."). Log in as **metar** with the password **map**, the same defaults as the Web, and change the password on the page. The page reminds you while it's still `map`.
 
+![The Copilot's web page: the Screen card with a picture of the Copilot's screen, Firmware with the installed and available versions and the update channel, and Maps on the network](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/copilot_web_page.png)
+
 - **Screen**: a picture of the Copilot's screen, refreshed when you ask or live (about once a second), with **Download PNG**.
 - **Firmware**: the installed and available versions, the update channel and branch, **Check now** and **Install**.
 - **Maps on the network**: the same list as the globe on the startup screen (see *Several maps* below). **Find maps** scans the network once (about 3 seconds, and only when you press it), then lists each Chart that announces itself with its name, its address (`host:port`) and its version, the one in use marked **In use**. Click another to switch the Copilot to it at once, with no Save and no restart. Only a map the scan found can be picked here; for any other Chart, type its address in **Settings**.
