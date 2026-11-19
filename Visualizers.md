@@ -39,6 +39,10 @@ More on the last two in [Cockpit and Copilot](Cockpit-and-Copilot).
 - **From a script:** `http://metarmap.local/visualizer/wind`, with the id or the number. `next` and `previous` step through them.
 - **At startup:** the one set in **Config > Visualizers** (Flight Category to start with).
 
+### Transition
+
+When the visualizer changes (a button, auto-rotate, the Micro, the Cockpit, the Copilot, Home Assistant), the pixels can fade over half a second. Set **Transition** in the **Global** card of **Config > Visualizers**: **Cut** (at once, to start with), **Dissolve** (each pixel blends into its new color) or **Dip to black** (each fades out, then up). Only the Chart's pixels change this way; the Map page switches at once.
+
 ### Auto-rotate
 
 Auto-rotate moves to the next visualizer on a timer. Set it in the **Global** card of **Config > Visualizers**:

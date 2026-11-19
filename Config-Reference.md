@@ -98,6 +98,7 @@ What each visualizer shows is on the [Visualizers](Visualizers) page.
 | Label | What it does | Default | Choices | Key | Applies |
 |---|---|---|---|---|---|
 | Default visualizer | The visualizer shown when the Chart starts. Saving it does not change the one running now; use the buttons on the Web's Home page for that. | Flight Category | Any visualizer (by id, such as `flight_category` or `wind`) | `visualizer.active` | next start |
+| Transition | How the pixels change from one visualizer to the next, over 0.5 s. Cut changes at once, Dissolve blends each pixel into the new color, Dip to black fades out and back up. The Map page always switches at once. | Cut | Cut / Dissolve / Dip to black | `visualizer.transition` | right away |
 | Missing data blink | A slow red blink on an airport whose report lacks what the visualizer shows (no flight category, visibility or sky condition, for example). Off leaves its pixel dark. | on | on / off | `visualizer.missing_data_blink` | right away |
 | Only show legend items in use | The legends on Home, Map and Cockpit list only what the pixels are showing now (just VFR and MVFR, say). Off lists everything the visualizer can show. | off | on / off | `visualizer.legend_in_use_only` | right away |
 | Lightning animation | Two quick flashes on airports with lightning or a thunderstorm, in every weather visualizer. | on | on / off | `lightning.animation` | right away |
