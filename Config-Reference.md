@@ -208,14 +208,17 @@ The System tab has three cards: Software, Spoken weather and Access. (The Softwa
 
 ### Software
 
-![Config, System, Software: the running version, Check now, Update to and Install a release](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_system_software.png)
+![Config, System, Software: Update to, the running version with Check now, Install a release and Update](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_system_software.png)
 
 | Label | What it does | Default | Choices | Key |
 |---|---|---|---|---|
-| Running v... | The version the Chart is running, with the update status ("Up to date", "v... is available", "Not checked for updates yet", or why GitHub could not be reached) and the running commit. **Check now** asks GitHub right away. | | | |
 | Update to | What an update installs. **Releases**: the newest release. **Latest commit**: the newest code on GitHub, released or not, for testing. **Branch**: the newest commit of a branch on GitHub; offered only in dev_mode. **Changing Update to checks GitHub automatically**, so the status line is current without pressing Check now. | Releases | Releases, Latest commit, Branch (dev_mode only) | `update.channel` |
 | Branch *(shown while Update to is Branch)* | Which GitHub branch to follow. The list comes from GitHub; push a new branch, then Check now to see it here. Changing the branch also checks GitHub automatically. | empty | a branch on GitHub | `update.branch` |
-| Install a release | Install any release, older ones too, with **Install**. Your settings are kept. The Chart restarts when new code was installed. Shown when GitHub lists releases. | the running release | the releases on GitHub | |
+| Running v... | The version the Chart is running, with the update status ("Up to date", "v... is available", "Not checked for updates yet", or why GitHub could not be reached) and the running commit. **Check now** asks GitHub right away. | | | |
+| Install a release | Install any release, older ones too, with **Install**. Your settings are kept. The Chart restarts when new code was installed. Shown whatever Update to says; empty and off when GitHub lists no releases. | the running release | the releases on GitHub | |
+| Update | Installs what Update to says, then restarts the Chart. Your settings are kept. | | | |
+
+While a check runs (after changing Update to or Branch, or with Check now), every control in this card is off until it ends, also if the check fails.
 
 `dev_mode` is a switch you can only turn on by editing `config.json` by hand (`"dev_mode": true`); `/config/edit/dev_mode/...` is refused. It is for people developing the Chart: it adds the Branch choice here and mock METARs on the Airports page. Without it, a saved Branch choice acts as Releases.
 
