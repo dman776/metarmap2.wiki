@@ -141,7 +141,7 @@ The Airports tab is its own page (`/config/airports`). Changes save right away.
 
 | Label | What it does | Default | Range | Key |
 |---|---|---|---|---|
-| Number of pixels | How many pixels are on the strip. New pixels are added at the end with no airport; lowering it removes the airports on the last pixels. A new count takes effect after a restart. | 50 | 1 up to 1000 (pixels and virtual airports together) | `led.count` |
+| Number of pixels | How many pixels are on the strip. New pixels are added at the end with no airport; lowering it removes the airports on the last pixels. A new count takes effect after a restart. | 50 | 0 up to 1000 (pixels and virtual airports together); 0 means no strip, so every airport is virtual | `led.count` |
 | Virtual airports | Airports after the pixels, with no pixel of their own: shown on the Map page (in a dashed circle), in Home Assistant, and on the Micro if switched on (the code in a dashed box). Lowering it removes the last ones. | 0 | 0 up to 1000 minus the pixels | `led.virtual_count` |
 
 The list below them has one row per pixel, in wiring order:
@@ -193,11 +193,11 @@ These apply the next time the Map page is opened.
 
 ### Live traffic card
 
-Aircraft around your airports from [adsb.fi](https://adsb.fi/), shown when a viewer ticks Live traffic on the Map page. The Chart only asks adsb.fi while a page shows it.
+Aircraft in the part of the map you are looking at, from [adsb.fi](https://adsb.fi/), shown when a viewer ticks Live traffic on the Map page (each browser remembers its own tick). The traffic follows the map view: pan or zoom and it loads the aircraft for the new view. Zoomed out past 250 NM from the center of the view to its corner (about the width of a sectional chart), nothing is shown or asked and the label reads "Live traffic, zoom in…"; a moment after the view moves into range it reads "Live traffic, loading…" until the aircraft arrive. The Chart only asks adsb.fi while a page shows traffic, and pages looking at about the same place share one request.
 
 | Label | What it does | Default | Range | Key | Applies |
 |---|---|---|---|---|---|
-| Update every | How often the Map asks adsb.fi. adsb.fi allows one request a second, so there is a floor. | 5 s | 2-60 s | `geo.map.traffic_seconds` | right away |
+| Update every | How often the Chart asks adsb.fi again for the view being watched. adsb.fi allows one request a second, so there is a floor. | 5 s | 2-60 s | `geo.map.traffic_seconds` | right away |
 | Ground traffic | Also show aircraft on the ground (parked and taxiing). | off | on / off | `geo.map.traffic_ground` | right away |
 
 ---
@@ -235,7 +235,7 @@ Airports' METARs read aloud, as an AWOS reads them: the Cockpit's Info tab, the 
 | Kokoro server *(Kokoro)* | Its address and port, such as `http://192.168.0.164:8880` (`http://` is added if you leave it off). Empty means no spoken weather. | empty | an address | `speech.kokoro_url` |
 | Voice *(Kokoro)* | A Kokoro voice: `af_` and `am_` are American (female, male), `bf_` and `bm_` British. | af_heart | a Kokoro voice name | `speech.kokoro_voice` |
 | Speed *(Kokoro)* | How fast it reads; 1 is normal. | 1x | 0.5x-2x | `speech.kokoro_speed` |
-| Pronunciation | Opens the Pronunciation page, where you tell the voice how to say airport names, local names, fixes and the FAA's odd spellings, in the AWOS and the ATIS. Saved as a list (not through `/config/edit`). | empty list | | `speech.tunings` |
+| Pronunciation | Opens the Pronunciation page, where you tell the voice how to say airport names, local names, fixes and the FAA's odd spellings, in the AWOS and the ATIS. Saved as a list of `{text, say, airport}` (not through `/config/edit`). | empty list | | `speech.tunings` |
 | Spoken ATIS | The real ATIS too, for airports that publish a digital one (about 75 large US airports), from atis.info, an unofficial service. Only asked when you play one. | off | on / off | `speech.atis` |
 | Time limit | The most time a speech server has to make one clip, connecting and reading included. A Kokoro without a GPU may need more for a long ATIS. Past it the button says "Kokoro didn't answer in N s" (a 504), then the Chart leaves the server alone for 30 s, doubling up to 5 min, and answers at once "The speech server isn't answering; trying again in N s" (a 503). | 120 s | 5-300 s | `speech.timeout` |
 | Test | Plays the first airport's weather in your browser, to check that speech works. It asks the server even while the Chart is leaving it alone, so you can try right after restarting the server. The Pronunciation page's speaker does the same. | | | |
@@ -246,9 +246,11 @@ Airports' METARs read aloud, as an AWOS reads them: the Cockpit's Info tab, the 
 
 ![Config, System, Access: map name, announce on the network, the web UI login and the Wi-Fi network](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_system_access.png)
 
-| Label | What it does |
-|---|---|
-| Web UI login (User name, New password, Confirm password, **Save login**) | The user name and password for the Config pages (default `metar` / `map`). On a Raspberry Pi the Pi's own login gets the same password. Leave the password empty to change only the user name. The old login stops working at once. |
-| Wi-Fi (Network name, Password, **Switch network**) | Moves the Pi to another Wi-Fi network. Leave the password empty for an open network. If the Pi cannot join the new network, it goes back to the one it was on. The page shows the network it is on now. |
+| Label | What it does | Key |
+|---|---|---|
+| Map name | What this Chart is called when it tells the network it is there, so a Copilot can list it. No dots, at most 40 characters (and 56 bytes: accented letters count for 2 or more). Empty uses the computer's name. | `web_server.name` |
+| Announce on the network | Tells the network (zeroconf) that this Chart is here. It needs the `zeroconf` Python package; a Chart updated from an older version shows an **Install network discovery** button on Home. On by default. | `web_server.announce` |
+| Web UI login (User name, New password, Confirm password, **Save login**) | The user name and password for the Config pages (default `metar` / `map`). On a Raspberry Pi the Pi's own login gets the same password. Leave the password empty to change only the user name. The old login stops working at once. | `web_server.user`, `web_server.password` (saved by the form) |
+| Wi-Fi (Network name, Password, **Switch network**) | Moves the Pi to another Wi-Fi network. Leave the password empty for an open network. If the Pi cannot join the new network, it goes back to the one it was on. The page shows the network it is on now. | |
 
-These two are forms, not `/config/edit` keys; the API versions are `POST /config/login` and `POST /config/wifi`, described in `API.md`.
+The login and Wi-Fi are forms, not `/config/edit` keys; the API versions are `POST /config/login` and `POST /config/wifi`, described in `API.md`. The web server's port (`web_server.port`, default 80) is not on any page; change it in `config.json` or start the Chart with `--port`.

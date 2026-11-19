@@ -106,12 +106,22 @@ The full contract (every field and endpoint) is in [API.md on GitHub](https://gi
 
 | Endpoint | What you get |
 |---|---|
-| `/api/status` | JSON snapshot: software version, brightness, the running visualizer (with its legend), the list of all visualizers, saved config values, and every airport with its flight category and METAR details. This is what Home Assistant uses |
+| `/api/status` | JSON snapshot: software version, the Chart's address (`ip`), its network `name` and whether it is `announcing`, brightness, the running visualizer (with its legend), the list of all visualizers, saved config values, the Micro's state (`display`), today's dimming schedule (`suntimes`), what is running (`build`) and what GitHub has newer (`update`), `lastFetchTime`, `missingStations`, and every airport with its flight category and METAR details. This is what Home Assistant uses |
 | `/api/live` | JSON of what the Chart is doing right now (the Map page polls it every second). The JSON is compact, and `/api/live` and `/api/status` are gzipped when the request has `Accept-Encoding: gzip` |
 | `/api/version` | The software version and the commit as JSON (`{"version": "26.11.12", "commit": "682f7e9"}`; `commit` is 7 characters, or `null` without git info), no login, never cached. Every web page checks it when you return to it and about every 5 minutes, and reloads when either differs |
 | `/api/icon/<name>` | A visualizer's icon (e.g. `/api/icon/hourglass`) as a 20x20 mask, 400 bytes, for a client that draws it in its own colors |
 
-`/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`, its `icon` name and an `iconRev` that changes only when that icon's drawing does (so a client that saved an icon from `/api/icon/<name>` knows when to fetch it again). `/api/live` also has `speechOk` and `speechError`, how the last spoken clip went (`null` before any clip; `false` with the reason after a failure). Other read-only endpoints exist for single METARs, spoken weather, ATIS, advisories, TFRs and live traffic; see API.md.
+`/api/status` lists every visualizer under `visualizers`, each with its `id` and `index`, its `icon` name and an `iconRev` that changes only when that icon's drawing does (so a client that saved an icon from `/api/icon/<name>` knows when to fetch it again). `/api/live` also has `speechOk` and `speechError`, how the last spoken clip went (`null` before any clip; `false` with the reason after a failure). Other read-only endpoints, none needing a login:
+
+| Endpoint | What you get |
+|---|---|
+| `/api/metar/<code>` | One airport's METAR as JSON: the raw text, a line-by-line decoding, a plain-English summary, and what the FAA's NAS Status says about the airport (`faa`) |
+| `/api/speak/<code>`, `/api/speak` | The airport's weather as text to be read aloud, as an AWOS reads it; `/api/speak` gives every airport as `{code: text}` |
+| `/api/speak/<code>.audio` | The same, spoken, as WAV, by the speech server. 404 for an airport not on the Chart, 503 when speech is off or the server is being left alone after it didn't answer, 504 when it took longer than `speech.timeout`, 502 when it couldn't be reached |
+| `/api/atis/<code>`, `/api/atis/<code>.audio`, `/api/atis` | The FAA's own digital ATIS (from atis.info) as text or WAV, for airports that publish one; `/api/atis/<code>/lines` gives it line by line (the FAA's text and how it is said); `/api/atis` lists which airports have one. Needs `speech.atis` on |
+| `/api/advisories` | The G-AIRMET and SIGMET areas the Advisories visualizer shows |
+| `/api/tfrs` | The TFR areas the TFR visualizer shows |
+| `/api/traffic` | Aircraft from adsb.fi. With `?lat=...&lon=...&nm=...` (all three) it answers for that view of the map: `nm` is the radius from the center to a corner, and over 250 the answer has `too_wide: true` and no aircraft. With no query it covers the Chart's airports. A missing or bad value is a 400. The Chart asks adsb.fi only when this is requested |
 
 A pixel with no airport, including a [hidden pixel](Config-Reference#airports), is left out of `/api/status` and `/api/live`, and every other pixel keeps its number. So Home Assistant, the Cockpit and the Copilot see nothing different when a Chart has hidden pixels. The [Chart Planner](Chart-Planner)'s routes (`/config/planner/...`) are Config routes behind the login, described in [API.md](https://github.com/dman776/metarmap2/blob/master/API.md#chart-planner-auth); they are not part of what Home Assistant or the Copilot use.
 
@@ -138,7 +148,8 @@ These take effect immediately but are **not saved**: a restart forgets them. (Au
 | `/visualizer/<id>/skip`, `/visualizer/<id>/unskip` | Leave a visualizer out of auto-rotate, or put it back. **Saved** (in `visualizer.auto_rotate.skip`), and answers JSON, unlike the others: `{"id": "wind", "skipped": true, "skip": ["wind"]}`. A 400 with a JSON `reason` (`unknown`, `exclusive` or `last`) when it can't. It doesn't restart the auto-rotate countdown |
 | `/display/on`, `/display/off` | Turn the Micro on or off |
 | `/locate/<pixel>` | Pulse one pixel white, once (about a second); the other pixels keep animating, the pixel returns to its own look, and the request returns when the pulse is over. A second locate of the same pixel takes over. Ignored by Rainbow and Chase and for hidden pixels |
-| `/fetch` | Fetch METARs now. The request waits until done. If a fetch is already running (the regular one, a retry or a new airport's) it waits up to 20 seconds for it first, so the whole call can take up to about 80 seconds. If that fetch is still running after 20 seconds the answer is HTTP 503 (`A METAR fetch is already running; try again in a moment`) and nothing is fetched |
+| `/led/init_sequence/play` | Play the startup sequence (`led.init_sequence`) once now, whether or not the startup sequence is switched on. Returns at once |
+| `/fetch` | Fetch METARs now. The request waits until done. If a fetch is already running (the regular one, a retry or a new airport's) it waits up to 20 seconds for it first, so the whole call can take up to about 80 seconds. If that fetch is still running after 20 seconds the answer is HTTP 503 (`A METAR fetch is already running; try again in a moment`) and nothing is fetched. If the fetch fails with an unexpected error the answer is HTTP 500 with the reason (`The METAR fetch failed: ...`). If aviationweather.gov simply does not answer, the answer is still 200, the old data stays and the fetch is tried again after a minute |
 
 Except skip and unskip, these return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.
 
@@ -157,9 +168,24 @@ curl -u metar:map http://metarmap.local/config/edit/lightning.animation/true
 curl -u metar:map http://metarmap.local/config/edit/display_screen.delay/5
 ```
 
+The other routes behind the login (all in API.md):
+
+| Endpoint | What it does |
+|---|---|
+| `/config/airports/<pixel>/code/<code>`, `/name/<name>`, `/display/<true\|false>`, `/skip/<true\|false>` | Set a pixel's airport, its name, whether the Micro shows it, and its Hidden pixel switch. Pixels count from 0, and `-` stands for an empty code or name |
+| `/config/airports/move/<from>/<to>` | Move an airport from one pixel to another; the airports in between shift |
+| `POST /config/airports/mock` | `dev_mode` only: set a mock METAR for a pixel |
+| `POST /config/login`, `POST /config/wifi` | Change the Web login (JSON `user` and `password`), or move the Pi to another Wi-Fi network (JSON `ssid` and `password`) |
+| `POST /config/tunings` | Save the Pronunciation list (`speech.tunings`) |
+| `/config/speak/<code>.audio`, `/config/say.audio?text=...` | Spoken weather, or any words, for Config's Test and the Pronunciation page; they ask the speech server even while the Chart is leaving it alone |
+| `/update`, `POST /update/start`, `/update/progress`, `/update/check` | Update the Chart from GitHub, and see its progress. `POST /update/start` with `{"version": "v2.7.0"}` installs that release |
+| `POST /update/packages`, `/update/packages/progress` | Install the `zeroconf` package (Home's **Install network discovery** button) |
+| `/restart` | Restart the Chart |
+| `/config/planner/...` | The [Chart Planner](Chart-Planner) |
+
 ### The login
 
-Endpoints marked **auth** in API.md use HTTP Basic authentication with the same Web login as the browser (**Config > System > Access**; defaults `metar` / `map`, which you should change). That covers `/config/edit/...`, the other `/config/...` pages, `/update`, `/update/check` and `/restart`. Pass it to curl with `-u`:
+Endpoints marked **auth** in API.md use HTTP Basic authentication with the same Web login as the browser (**Config > System > Access**; defaults `metar` / `map`, which you should change). That covers `/config/edit/...`, the other `/config/...` pages, `/update...` and `/restart`. Pass it to curl with `-u`:
 
 ```sh
 curl -u metar:map http://metarmap.local/restart

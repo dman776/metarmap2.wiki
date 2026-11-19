@@ -9,7 +9,7 @@ MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, We
 ## What it does
 
 - **Visualizers**: show flight category, wind, gusts, wind direction, temperature, pressure, precipitation, visibility, density altitude, ceiling, dewpoint spread, AIRMETs and SIGMETs, TFRs, or each airport's FAA status (closed, ground stop, delay) on the pixels. Flight Category Forecast and Precipitation Forecast step every airport through now and the forecast 3, 6 and 12 hours ahead. Switch between them on the web page, or let the Chart rotate through them.
-- **MetarMap2 Web**: current conditions, a METAR list, and a live map that mirrors the Chart and the Micro, with an airport's weather in plain English, its raw METAR, or the METAR decoded line by line. Optional live aircraft traffic around your airports.
+- **MetarMap2 Web**: current conditions, a METAR list, and a live map that mirrors the Chart and the Micro, with an airport's weather in plain English, its raw METAR, or the METAR decoded line by line. Optional live aircraft traffic for the part of the map in view.
 - **Spoken weather**: read an airport's METAR aloud, or its real ATIS where it publishes one, using a speech server you run yourself (see [Kokoro Setup](Kokoro-Setup)).
 - **Time-of-day dimming and quiet hours**: the pixels dim at sunset, go nearly dark at dusk, and can be switched off overnight.
 - **Chart Planner**: building a new Chart? It lays the airports out on your board so the strings of pixels need the fewest cuts, shows the plan on a real map, lists what to buy and the power you need, and can put the plan on the Chart with a backup and an Undo (see [Chart Planner](Chart-Planner)).
