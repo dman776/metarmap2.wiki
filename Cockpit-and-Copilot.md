@@ -61,7 +61,7 @@ This is the Web's live Map page inside the Cockpit, with pixels that mirror the 
 The Info tab has a button for each of your airports, with a dot in its flight category's color. Above them you pick what a press does:
 
 - **Locate**: the airport's pixel pulses white on the Chart, so you can find it. While Rainbow or Chase runs (they use the whole strip), locating is paused and a badge says so.
-- **AWOS**: the Chart reads the airport's METAR aloud, the way an AWOS does. A bar shows what's being read, with **Stop**.
+- **AWOS**: the Chart reads the airport's METAR aloud, the way an AWOS does. A bar shows the raw METAR being read, so you can learn to read one, with **Stop**.
 - **ATIS**: the airport's real ATIS, read aloud. Only about 75 large US airports publish a digital one, so only those are offered. While it plays, the ATIS appears line by line in the FAA's text, with the line being read lit and kept in view, so you can learn to read one. Tap a line to jump the audio to it.
 
 **AWOS** shows only when spoken weather is on at the Chart, and **ATIS** only when Spoken ATIS is on too (both in **Config > System > Spoken weather**; see [Config reference](Config-Reference), and [Kokoro setup](Kokoro-Setup) for a speech server). With more than 12 airports there's a **Search airports** box.
