@@ -201,6 +201,12 @@ A rail down the left has three buttons: **Chart**, **Airports** and the **logo**
 
 The Copilot clicks quietly from its speaker once per touch. It also plays an airplane chime when it first reaches the Chart (not again within a minute, so a flaky Wi-Fi doesn't keep ringing), and a short pop when you hold a visualizer to skip it (high) or put it back (low), or let go of the volume slider. The **Sounds** checkbox on the Copilot's web page turns the chime and the pops off; the touch click stays.
 
+### Dimming and silence in quiet hours
+
+While the Chart's quiet hours are active (**Config > Physical display > Quiet hours**) the Copilot dims its screen to about 10% brightness, and its touch click, connect chime and the pops go silent (the spoken weather and the radio still play if you start them). Touch it once to wake it: that first touch only wakes the screen and presses nothing, and makes no sound. While it is awake the sounds work as usual, and 30 seconds after your last touch it dims and goes silent again for as long as quiet hours last. When quiet hours end it returns to full brightness at once. The **Sounds** setting still applies on top: with it off, the sounds stay off.
+
+If the Chart restarts or can't be reached, the Copilot keeps what it last knew, so a dimmed screen stays dimmed. It also remembers the Chart's quiet hours when it restarts itself, so a restart in the middle of the night comes up dimmed and without the chime instead of at full brightness; the Chart's first answer then settles it. Wi-Fi setup and a Copilot with no Chart chosen yet always use full brightness. This needs a Chart that sends `quiet` in `/api/live` (newer than 26.11.18); with an older one the Copilot never dims or mutes.
+
 ### Updates
 
 The Copilot checks the metarmap2_remote repository's GitHub releases for new firmware when it starts and every 6 hours. When there's an update, a yellow star appears on the logo.
