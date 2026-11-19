@@ -29,7 +29,7 @@ Every MetarMap2 web page, the Cockpit included, checks the Chart's version when 
 
 ### Dimming in quiet hours
 
-While the Chart's quiet hours are active (**Config > Physical display > Quiet hours**) the Cockpit dims itself to about 5% brightness with a black cover, so a tablet on the wall doesn't light the room. Touch it once to wake it: that first touch only wakes the page and presses nothing underneath. It dims again 30 seconds after your last touch while quiet hours last, and the cover goes at once when they end.
+While the Chart's quiet hours are active (**Config > Physical display > Quiet hours**) the Cockpit dims itself to about 15% brightness with a black cover, so a tablet on the wall doesn't light the room. Touch it once to wake it: that first touch only wakes the page and presses nothing underneath. It dims again 30 seconds after your last touch while quiet hours last, and the cover goes at once when they end.
 
 ### Older iPads
 
