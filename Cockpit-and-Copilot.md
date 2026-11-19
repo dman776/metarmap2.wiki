@@ -27,6 +27,10 @@ If you added the Cockpit to your Home Screen before version 26.11.10, its icon s
 
 Every MetarMap2 web page, the Cockpit included, checks the Chart's version when you come back to it (switch back to the app or Safari tab) and about every 5 minutes while it is open. If the Chart was updated, the page reloads itself, so a Home Screen app on an iPhone or iPad picks up a new version without being closed and reopened. That includes a branch install that keeps the same version number. A page never reloads while you are typing in a text field.
 
+### Dimming in quiet hours
+
+While the Chart's quiet hours are active (**Config > Physical display > Quiet hours**) the Cockpit dims itself to about 5% brightness with a black cover, so a tablet on the wall doesn't light the room. Touch it once to wake it: that first touch only wakes the page and presses nothing underneath. It dims again 30 seconds after your last touch while quiet hours last, and the cover goes at once when they end.
+
 ### Older iPads
 
 The Cockpit is built to work in the Safari of older iPads too. Its spacing works on Safari before 14.1. Since 26.11.10, the Map tab's background (the sectional, satellite or radar) shows again on older Safari, and the Info tab's buttons are no longer covered by the airports.
