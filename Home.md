@@ -36,6 +36,7 @@ MetarMap2 is a family of five pieces: the Chart (the map on the wall), Micro, We
 ## Guides on this wiki
 
 - **[Product names](Product-Names)**: the Chart, Micro, Web, the Cockpit and Copilot, and how they fit together.
+- **[Architecture](Architecture)**: how the Chart's code fits together, and where its data comes from, in two diagrams.
 - **[Features](Features)**: everything MetarMap2 does at a glance, with where each is set up.
 - **[Visualizers](Visualizers)**: all 18, with every color and threshold, and auto-rotate.
 - **[Config Reference](Config-Reference)**: every setting on the five Config tabs.
