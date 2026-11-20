@@ -7,7 +7,7 @@ MetarMap2 is the name of the whole family. It has five pieces, and each has a sh
 | **MetarMap2 Chart** (the Chart) | The map on your wall: the Raspberry Pi, the strip of LEDs behind the chart, and the software that runs them |
 | **MetarMap2 Micro** (Micro) | The small OLED screen that cycles through your airports, or shows the visualizer |
 | **MetarMap2 Web** (Web) | The main web UI: Home, METARs, Map and Config |
-| **MetarMap2 Cockpit** (the Cockpit) | The kiosk page at `/remote`, laid out for a tablet such as an iPad |
+| **MetarMap2 Cockpit** (the Cockpit) | The kiosk page at `/cockpit`, laid out for a tablet such as an iPad |
 | **MetarMap2 Copilot** (Copilot) | The small ESP32 touchscreen that sits beside the Chart |
 
 ## How they fit together
@@ -19,7 +19,7 @@ The Chart is the center. The Raspberry Pi runs the MetarMap2 software, fetches t
 - **Copilot** is a separate device with its own firmware. It talks to the Chart over your network.
 - **Home Assistant** and the **HTTP API** let other software control the Chart. Web, the Cockpit and the Copilot all use the same API.
 
-Only the names changed. Web addresses (`/remote`), setting names in `config.json` and API fields are the same as before.
+Mostly the names changed. The Cockpit's web address is now `/cockpit` (the old `/remote` address redirects to it, so existing bookmarks still work). Setting names in `config.json` and API fields are the same as before.
 
 Config has five tabs: **Physical display**, **Visualizers**, **Airports**, **Web map** and **System**.
 

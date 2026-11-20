@@ -13,7 +13,7 @@ Both of them only control the Chart. The Chart still fetches the weather and dri
 
 ### Opening it
 
-Click **Cockpit** in the Web's top menu, between Map and Config. Or go straight to its address: `http://metarmap.local/remote`. Use your Chart's IP address instead if `metarmap.local` doesn't work on your network.
+Click **Cockpit** in the Web's top menu, between Map and Config. Or go straight to its address: `http://metarmap.local/cockpit`. Use your Chart's IP address instead if `metarmap.local` doesn't work on your network.
 
 The Cockpit has no top menu of its own. It has a bar with the MetarMap2 plane and the name "Cockpit", three tabs (**Visualizer**, **Map** and **Info**), the Chart's address and, if the browser supports it, a **Fullscreen** button.
 
@@ -37,7 +37,7 @@ The Cockpit is built to work in the Safari of older iPads too. Its spacing works
 
 ### The Visualizer tab
 
-![The Cockpit's Visualizer tab on an earlier version: the Flight Category visualizer, its description, a chip for each visualizer and the legend](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_visualizer.png)
+![The Cockpit's Visualizer tab on an earlier version: the Flight Category visualizer, its description, a chip for each visualizer and the legend](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/cockpit_visualizer.png)
 
 *This screenshot is from an earlier version. The tabs are now Visualizer, Map and Info, the legend says "What the pixels mean", the chips have icons, and the controls along the bottom (below) aren't shown.*
 
@@ -54,11 +54,11 @@ The Cockpit is built to work in the Safari of older iPads too. Its spacing works
 
 This is the Web's live Map page inside the Cockpit, with pixels that mirror the Chart over a sectional, satellite or radar background. The visualizer's name sits between **◀ / ▶** arrows, in the map itself (also in fullscreen): the arrows step to the previous or next visualizer, and tapping the name (it has a small caret) opens a grid of tiles, one per visualizer with its icon, the running one lit. Tap a tile to switch the Chart to it; Escape or a tap outside closes the grid. Ones left out of auto-rotate are dimmed with a "skipped" tag but can still be picked. Tap an airport for its popup. The **Live traffic** box shows aircraft in the part of the map you are looking at, and follows as you pan and zoom; its label says "zoom in…" when the view is wider than 250 NM and "loading…" while the aircraft arrive. With spoken weather on, the popup's **Listen** tab plays the airport's AWOS, and its ATIS where it publishes one. Leaving the Map tab stops it.
 
-![The Cockpit's Map tab: the map with the background switcher, Live traffic, the visualizer name between arrows and the Micro's copy](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_map.jpg)
+![The Cockpit's Map tab: the map with the background switcher, Live traffic, the visualizer name between arrows and the Micro's copy](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/cockpit_map.jpg)
 
 ### The Info tab: locate an airport, hear its AWOS or ATIS
 
-![The Cockpit's Info tab: a button for each airport with its flight category's dot, and the search box](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/remote_info.png)
+![The Cockpit's Info tab: a button for each airport with its flight category's dot, and the search box](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/cockpit_info.png)
 
 *With spoken weather on, the Locate, AWOS and ATIS choices show above the airports.*
 
@@ -70,7 +70,7 @@ The Info tab has a button for each of your airports, with a dot in its flight ca
 
 **AWOS** shows only when spoken weather is on at the Chart, and **ATIS** only when Spoken ATIS is on too (both in **Config > System > Spoken weather**; see [Config reference](Config-Reference), and [Kokoro setup](Kokoro-Setup) for a speech server). With more than 12 airports there's a **Search airports** box.
 
-For a kiosk, `/remote#locator`, `/remote#awos` and `/remote#atis` open the Info tab in that mode. Otherwise the Cockpit comes back on the tab and mode you used last on that tablet.
+For a kiosk, `/cockpit#locator`, `/cockpit#awos` and `/cockpit#atis` open the Info tab in that mode. Otherwise the Cockpit comes back on the tab and mode you used last on that tablet.
 
 ---
 

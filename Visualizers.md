@@ -32,7 +32,7 @@ The number and the id are what the [API](https://github.com/dman776/metarmap2/bl
 ## Choosing one
 
 - **On the Web:** the Home page's visualizer picker. On the Map page, the arrows step to the previous or next one, and the name between them opens a grid of icon tiles to pick any (also in fullscreen).
-- **On the Cockpit** (the kiosk page at `/remote`): its **Visualizer** tab, or the name between the arrows on its **Map** tab.
+- **On the Cockpit** (the kiosk page at `/cockpit`): its **Visualizer** tab, or the name between the arrows on its **Map** tab.
 - **On the Copilot** (the ESP32 touchscreen): a chip for each visualizer on its Chart panel.
 
 More on the last two in [Cockpit and Copilot](Cockpit-and-Copilot).

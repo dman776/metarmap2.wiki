@@ -74,7 +74,7 @@ Open the Chart's address in any browser (`http://metarmap.local`).
 | **METARs** | Every airport's METAR with its flight category, filters and search, and buttons to **Locate** an airport, hear its **AWOS**, or hear its **ATIS** |
 | **Map** | A live map that mirrors the Chart, with a copy of the Micro, over an FAA chart, satellite imagery or live radar. Click an airport for its weather in plain English, its raw METAR, or the METAR decoded line by line. It draws wind barbs for the wind visualizers, the AIRMET and TFR areas for those visualizers, and optionally live aircraft traffic for the part of the map you are looking at (from [adsb.fi](https://adsb.fi/); it follows as you pan and zoom, and asks you to zoom in when the view is wider than 250 NM). Click an aircraft for its details and to follow it. It can go fullscreen. The visualizer's name between the arrows opens a grid of icons to pick any visualizer. |
 | **Config** | All the settings, in five tabs: Physical display, Visualizers, Airports, Web map, and System |
-| **Cockpit** (`/remote`) | A remote control for a tablet in kiosk mode: see below |
+| **Cockpit** (`/cockpit`) | A remote control for a tablet in kiosk mode: see below |
 
 The Config pages ask for a login. Most settings take effect right away. The data pin and the color order (tagged **Restart**) and the number of pixels wait for a restart: a banner offers **Restart now**. [Config Reference](Config-Reference) lists every setting.
 
@@ -86,7 +86,7 @@ More: [README, Screenshots](https://github.com/dman776/metarmap2#screenshots).
 
 ## Cockpit and Copilot
 
-- **MetarMap2 Cockpit** (the `/remote` page): laid out for an iPad in kiosk mode (add it to the Home Screen to run it full screen; it has its own icon there). A **Visualizer** tab to pick a visualizer and see the legend, with auto-rotate and brightness controls; a **Map** tab (with the same visualizer picker as the Map page); and an **Info** tab with every airport and a **Locate | AWOS | ATIS** selector for what a tap does.
+- **MetarMap2 Cockpit** (the `/cockpit` page): laid out for an iPad in kiosk mode (add it to the Home Screen to run it full screen; it has its own icon there). A **Visualizer** tab to pick a visualizer and see the legend, with auto-rotate and brightness controls; a **Map** tab (with the same visualizer picker as the Map page); and an **Info** tab with every airport and a **Locate | AWOS | ATIS** selector for what a tap does.
 - **MetarMap2 Copilot**: [metarmap2_remote](https://github.com/dman776/metarmap2_remote) is the firmware for a small 2.8" ESP32-S3 touchscreen that sits beside the Chart and works like the Cockpit, with a speaker for the spoken weather. A status light on the back glows on the wall behind it so you can tell its state from across the room (blue joining Wi-Fi, red when the Chart stops answering, yellow while a firmware update installs). It can switch between Charts on the network (the globe on its startup screen). It updates itself from GitHub releases, and can install any older release too (**Pick release**).
 
 More: [Cockpit and Copilot](Cockpit-and-Copilot), and [README, Cockpit](https://github.com/dman776/metarmap2#cockpit).
