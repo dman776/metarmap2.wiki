@@ -16,7 +16,7 @@ flowchart TD
     end
 
     subgraph data["Weather data"]
-        metars["metar.py: Reports<br/>METARs, station lookup, mocks"]
+        metars["metar.py: Reports<br/>METARs, station lookup, mocks<br/>(rawparse.py reads a typed METAR)"]
         feeds["advisories.py, tfr.py, forecast.py, delays.py<br/>G-AIRMET/SIGMET, TFRs, TAFs, FAA status"]
         sun["sun.py: SunTimes"]
         speech["speech.py, atis.py, spoken.py<br/>spoken METAR and ATIS"]
