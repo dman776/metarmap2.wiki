@@ -441,7 +441,7 @@ Then check the Chart can reach it (run on the Pi, or from any computer on the sa
 | `docker run --gpus all` errors in an LXC | The container needs `nesting=1,keyctl=1`, the NVIDIA Container Toolkit configured for Docker, and `no-cgroups = true` in `/etc/nvidia-container-runtime/config.toml`. |
 | Spoken weather takes minutes, or downloads are slow on the Chart | Check Wi-Fi power saving on the Chart: `iw dev wlan0 get power_save` should say `Power save: off`. With it on, a Pi Zero W downloaded from other hosts at about 19 KB/s (about 690 KB/s with it off). `./install.sh` now turns it off for good (it installs `iw` and adds a `wifi-powersave-off.service` systemd unit, or sets NetworkManager's `wifi.powersave = 2`), so re-run `./install.sh` on an existing Chart to get it. Also check the network path between the Chart and the speech server (Wi-Fi signal, a slow router). |
 | "Kokoro didn't answer in N s" | The server is slow or stuck. Raise **Time limit** in Config > System > Spoken weather (a Kokoro without a GPU may need more), and look at its log. |
-| A voice sounds wrong, or says an ATIS word oddly | Change the voice or speed in Config. For an ATIS word the Chart says badly, use the Chart's **Pronunciation** page (Config > System > Spoken weather). |
+| A voice sounds wrong, or says an ATIS word oddly | Change the voice or speed in Config. For an ATIS word the Chart says badly, use the Chart's **Pronunciation** page (Config > System > Spoken weather). The word "ATIS" itself is handled already: the Chart sends it to Kokoro with its pronunciation override (`[ATIS](/ˈAtɪs/)`), so it should not need an entry. |
 
 ## See also
 
