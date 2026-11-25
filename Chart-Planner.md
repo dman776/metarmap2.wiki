@@ -77,7 +77,7 @@ Hidden pixels stay dark in Rainbow and Chase, and Locate ignores them ([Visualiz
 
 When a plan has finished, **Apply to this Chart...** (above the lists) puts it on the Chart that serves the page. It first shows what would change: how many airports move, which are added, which of your airports the plan dropped (they become virtual airports), the pixel count before and after, a warning that **the strip must be wired in the plan's order** (with the pixel numbers), and the name of the backup it will make. You must tick **My strip is wired in this order** before **Apply** works.
 
-![Apply this plan to this Chart: the confirmation with what changes, the wiring warning, the backup name and the tick box before Apply](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_planner_apply.png)
+![Apply this plan to this Chart: the Save this plan card above it, then the confirmation with what changes, the wiring warning, the backup name and the tick box before Apply](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_planner_apply.png)
 
 Apply makes the airport list exactly the plan:
 
@@ -96,6 +96,8 @@ Apply changes the Chart that serves the page. To carry a plan to another Chart, 
 ## Saved plans
 
 The **Saved plans** card at the top of `/config/planner` keeps plans on the Chart, so you can come back to one later without planning it again.
+
+![Saved plans: the card above the form with three saved plans, each with its chart, airports, strings, board size and date, and Load, Rename and Delete](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_planner_saved.png)
 
 - **Save**: when a plan has finished, the **Save this plan** card (above Apply) keeps it under a name you type. The name starts as the chart and today's date, such as `Houston 2026-11-25`. The plan is saved with its settings **and** its finished result.
 - **List**: the Saved plans card lists them, newest first, with the chart, airports, strings and board of each.
