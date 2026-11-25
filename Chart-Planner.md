@@ -93,6 +93,23 @@ Before it writes, Apply copies `config.json` to `config.json.before-plan-<time>`
 
 Apply changes the Chart that serves the page. To carry a plan to another Chart, copy the **config.json airports** snippet.
 
+## Saved plans
+
+The **Saved plans** card at the top of `/config/planner` keeps plans on the Chart, so you can come back to one later without planning it again.
+
+- **Save**: when a plan has finished, the **Save this plan** card (above Apply) keeps it under a name you type. The name starts as the chart and today's date, such as `Houston 2026-11-25`. The plan is saved with its settings **and** its finished result.
+- **List**: the Saved plans card lists them, newest first, with the chart, airports, strings and board of each.
+- **Load**: shows the saved plan at once (the build map, the lists and the snippet) with no download and no new plan, and fills the form with the settings it was planned with. Change one and press plan to plan again with fresh airports. A note over the result says which plan was loaded and when it was saved.
+- **Rename** and **Delete** change only the saved plan, never the Chart. Delete asks first, on the page (no browser dialog).
+
+Save and Load are not offered while a plan is running, and Save needs a finished plan (not a cancelled or failed one).
+
+**Apply of a loaded plan** is the same as for a new one: the same preview, the same backup and the same Undo. A loaded plan counts as a new plan, so a preview made earlier is stale. The preview is checked against the Chart's airports as they are when you ask for it (a plan saved when the Chart had other airports is applied against the Chart as it is now), and Apply is refused as stale if the Chart changes after the preview. Loading never changes the Chart; only Apply does.
+
+Limits: at most **50** saved plans; a name is **1 to 60** characters, with no slashes or control characters; a name already taken (capitals ignored) is refused, nothing is overwritten (delete or rename the old one); a plan over 8 MB is not saved (a 1000-airport plan is about 1 MB).
+
+Where they live: one file per plan, `planner-saves/<id>.jsonl`, in the folder with `config.json` (next to `planner-cache/` and the plan backups), so they survive a restart and an update. The file is named by an id, never by the name you typed. A file that is damaged, too big or edited by hand is ignored (a Load of one the page cannot show says so). To carry a plan to another Chart, copy the **config.json airports** snippet.
+
 ## Limits
 
 | | |
