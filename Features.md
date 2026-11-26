@@ -60,6 +60,7 @@ Building a new Chart? The Chart Planner works out how to lay the airports out on
 - **See the plan on a real map**: drag and zoom it like the Map page, over the FAA sectional, satellite imagery or a street map. The wire is green where it reaches and red where it needs an extension, with the length.
 - **Know what to buy**: a cut list, the join cables, a shopping list, the voltage (5 V or 12 V), the supply and where to feed power, and nearby board sizes that need fewer cuts.
 - **Hidden pixels** can bridge a gap instead of a cut.
+- **Download PDF**: print the plan (settings, board map, a pixel-by-pixel table to mark the board by, and the lists) with your browser's **Save as PDF**.
 - **Apply it**: put the plan on the Chart that serves the page, after a confirmation, with a timestamped backup of `config.json` and an **Undo**. Or copy the `config.json` airports to another Chart.
 
 Open it from **Config > Airports**. Guide: [Chart Planner](Chart-Planner). More: [README, Plan a new chart](https://github.com/dman776/metarmap2#plan-a-new-chart).

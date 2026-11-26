@@ -65,6 +65,10 @@ Under the map are cards:
 
 The Power card recommends a voltage from the pixel count: **5 V** up to 100 pixels (one supply is enough), **12 V** above that (the same power at under half the current, so the strings dim less), and for a long chain of more than 300 pixels, 12 V with power fed at every string join. It gives the current at your brightness, a supply with 25% to spare, and where to feed power. 24 V is not recommended: few 50-pixel strings are sold at 24 V. These are rules of thumb: the current per pixel is a box you can change, so check the strings you buy. The Pi's 3.3 V data pin usually needs a level shifter for 5 V and 12 V strings alike.
 
+## Download PDF
+
+The **Build map** card's **Download PDF** button (on once there is a plan, a loaded saved plan too) opens your browser's print dialog on a printable plan: choose **Save as PDF** there (on an iPhone or iPad, tap Share, then Save to Files). The file is suggested as "MetarMap plan - Houston - 2026-11-26". It holds the settings and counts, the board map on one page (wires differ by line style as well as colour, so it reads in grayscale), a table of every pixel in wired order for marking the board (a tick box, airport code and name, string, pixel in string, Status, where a cut or join falls, and X and Y from the board's top-left corner; hidden pixels are marked skipped), and the shopping, cut, join and power lists with the problems. Status is On target or Moved with the distance and direction; a moved pixel's row is shaded with a thick left rule and its Status is bold. No internet is needed for it.
+
 ## Hidden pixels
 
 A **hidden pixel** is a pixel that is wired into the string, keeps its number, and shows nothing: it is not an airport. It bridges a gap: put one in a long gap and the wire reaches from airport to pixel to airport, so no cut or extension is needed.
