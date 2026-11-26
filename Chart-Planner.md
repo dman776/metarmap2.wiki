@@ -69,6 +69,8 @@ The Power card recommends a voltage from the pixel count: **5 V** up to 100 pixe
 
 The **Build map** card's **Download PDF** button (on once there is a plan, a loaded saved plan too) opens your browser's print dialog on a printable plan: choose **Save as PDF** there (on an iPhone or iPad, tap Share, then Save to Files). The file is suggested as "MetarMap plan - Houston - 2026-11-26". It holds the settings and counts, the board map on one page (wires differ by line style as well as colour, so it reads in grayscale), a table of every pixel in wired order for marking the board (a tick box, airport code and name, string, pixel in string, Status, where a cut or join falls, and X and Y from the board's top-left corner; hidden pixels are marked skipped), and the shopping, cut, join and power lists with the problems. Status is On target or Moved with the distance and direction; a moved pixel's row is shaded with a thick left rule and its Status is bold. No internet is needed for it.
 
+![One printed page of the plan: the table of pixels in wired order, with a tick box, code, name, string, status, wire marker and X and Y, moved rows shaded](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/planner_pdf_page.png)
+
 ## Hidden pixels
 
 A **hidden pixel** is a pixel that is wired into the string, keeps its number, and shows nothing: it is not an airport. It bridges a gap: put one in a long gap and the wire reaches from airport to pixel to airport, so no cut or extension is needed.
