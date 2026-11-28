@@ -194,7 +194,7 @@ These apply the next time the Map page is opened.
 
 ### Live traffic card
 
-Aircraft in the part of the map you are looking at, from [adsb.fi](https://adsb.fi/), shown when a viewer ticks Live traffic on the Map page (each browser remembers its own tick). The traffic follows the map view: pan or zoom and it loads the aircraft for the new view. Zoomed out past 250 NM from the center of the view to its corner, nothing is shown or asked and the label reads "Live traffic, zoom in…"; a moment after the view moves into range it reads "Live traffic, loading…" until the aircraft arrive. The Chart only asks adsb.fi while a page shows traffic, and pages looking at about the same place share one request.
+Aircraft in the part of the map you are looking at, from [adsb.fi](https://adsb.fi/), shown when a viewer ticks Live traffic on the Map page (each browser remembers its own tick). The traffic follows the map view: pan or zoom and it loads the aircraft for the new view. Up to 250 NM from the center of the view to its corner is one adsb.fi request; from there to about 500 NM the Chart asks for a few areas side by side, about a second apart, so the outer parts fill in over a few seconds (the label reads "Live traffic, loading…" until they have). Zoomed out past 500 NM, nothing is shown or asked and the label reads "Live traffic, zoom in…"; a moment after the view moves into range it reads "Live traffic, loading…" until the aircraft arrive. The Chart only asks adsb.fi while a page shows traffic, and pages looking at about the same place share one request.
 
 | Label | What it does | Default | Range | Key | Applies |
 |---|---|---|---|---|---|
