@@ -361,7 +361,7 @@ Each airport's flight category **now** (from the METAR), then as its TAF forecas
 
 Each airport's weather **now** (from the METAR), then as its TAF forecasts it **3, 6 and 12 hours** ahead. Each step looks as it does in [Precipitation](#precipitation): the **color is what it is**, the **effect is how heavy** (light breathes, heavy blinks fast, in the vicinity is dim, two kinds alternate), and an effect keeps going through its step.
 
-![The Map page on Precipitation Forecast at its +3h step: airports in blue where rain is forecast](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/map_precipitation_forecast.jpg)
+![The Map page on Precipitation Forecast with +6h held: the legend's step bar (Now, +3h, +6h, +12h) with +6h lit yellow](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/map_precipitation_forecast.jpg)
 
 | Color | Meaning |
 |---|---|
