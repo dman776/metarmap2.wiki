@@ -340,9 +340,9 @@ Flight Category Forecast and Precipitation Forecast look ahead with each airport
 
 Each airport's flight category **now** (from the METAR), then as its TAF forecasts it **3, 6 and 12 hours** ahead, in the colors of [Flight Category](#flight-category):
 
-![The Map page on Flight Category Forecast at its +6h step: the legend lights +6h and the Micro's copy says FC +6h](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/map_forecast_step.jpg)
+![The Map page on Flight Category Forecast with +6h held: the legend's +6h button is yellow, a note counts down to auto and the Micro's copy says FC +6h](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/map_forecast_step.jpg)
 
-![Home with Flight Category Forecast: the legend with its step bar on +6h](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/page_home_forecast.png)
+![Home with Flight Category Forecast: the legend with its step bar holding +6h](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/page_home_forecast.png)
 
 | Color | Meaning |
 |---|---|

@@ -87,7 +87,7 @@ Which airports the Micro shows is chosen on the Airports tab.
 
 ## Visualizers
 
-![Config, Visualizers: the Global, Flight Category, Forecast and TFR sections](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_visualizers.png)
+![Config, Visualizers: the Global, Flight Category, Forecast (with Hold a picked step) and TFR sections](https://raw.githubusercontent.com/dman776/metarmap2/master/docs/images/config_visualizers.png)
 
 *Config > Visualizers: the Global card (default visualizer, missing data blink, lightning, auto-rotate) and the cards below it.*
 
