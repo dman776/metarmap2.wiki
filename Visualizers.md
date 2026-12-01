@@ -62,7 +62,7 @@ For the two forecast visualizers, the legend on the Map page, Home and the Cockp
 
 ### On the Micro
 
-The Micro (the small OLED screen) normally shows each airport in turn. Set **Micro shows** to **Visualizer** (in **Config > Physical display**, the **Micro** section) and it shows the visualizer instead: its short name on the top (yellow) rows and its icon below, redrawn as soon as the visualizer changes (from the buttons, auto-rotate or Home Assistant). In this mode no pixel pulses for the airport on screen; quiet hours still blank it. With a forecast visualizer on, the title is the step instead (`FC +3h`, `PF +6h`). The Map page's copy of the Micro does the same.
+The Micro (the small OLED screen) normally shows each airport in turn. Set **Micro shows** to **Visualizer** (in **Config > Physical display**, the **Micro** section) and it shows the visualizer instead: its short name on the top (yellow) rows and its icon below, redrawn as soon as the visualizer changes (from the buttons, auto-rotate or Home Assistant). In this mode no pixel pulses for the airport on screen; quiet hours still blank it. With a forecast visualizer on, the title is the step instead (`FC +3h`, `PF +6h`). With **Auto-rotate visualizers** on, a thin 2-pixel bar along the bottom of the Micro starts full width and shrinks to nothing over the auto-rotate delay, counting down to the next visualizer; it is hidden while a forecast step is held. The Map page's copy of the Micro does the same, bar included.
 
 ## What every weather visualizer shares
 
