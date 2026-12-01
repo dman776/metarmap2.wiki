@@ -121,6 +121,7 @@ For the Flight Category Forecast and Precipitation Forecast visualizers.
 | Label | What it does | Default | Choices | Key | Applies |
 |---|---|---|---|---|---|
 | Forecast step time | How long each step (now, +3, +6 and +12 hours) is shown. | 6 s | 2-30 s | `visualizer.forecast_step_seconds` | right away |
+| Hold a picked step | How long a step picked in a forecast legend (+3h, +6h or +12h) holds the Chart before it steps by itself again. Config offers 5, 10, 15 and 30 minutes, 1 and 2 hours. | 15 min | 1-120 min | `visualizer.forecast_pin_minutes` | the next step picked |
 | Forecast counts TEMPO and PROB | A TEMPO or PROB group in the TAF counts when its flight category is worse (Flight Category Forecast) or its weather more significant (Precipitation Forecast) than the base forecast. Off follows the base forecast only. | on | on / off | `visualizer.forecast_include_tempo` | right away |
 | Lightning on forecasts *(shown only while Lightning animation is on)* | Flashes on the two forecast visualizers. Off keeps them calm, with no lightning flashes and no lightning legend entry. | off | on / off | `lightning.forecast` | right away |
 

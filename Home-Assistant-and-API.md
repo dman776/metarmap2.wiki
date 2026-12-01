@@ -146,17 +146,19 @@ These take effect immediately but are **not saved**: a restart forgets them. (Au
 | `/visualizer/next`, `/visualizer/previous` | Step through the visualizers |
 | `/visualizer/auto_rotate/on`, `/visualizer/auto_rotate/off` | Auto-rotate |
 | `/visualizer/<id>/skip`, `/visualizer/<id>/unskip` | Leave a visualizer out of auto-rotate, or put it back. **Saved** (in `visualizer.auto_rotate.skip`), and answers JSON, unlike the others: `{"id": "wind", "skipped": true, "skip": ["wind"]}`. A 400 with a JSON `reason` (`unknown`, `exclusive` or `last`) when it can't. It doesn't restart the auto-rotate countdown |
+| `POST /api/forecast-step` | The forecast time picker: with the JSON body `{"index": 2}`, holds Flight Category Forecast or Precipitation Forecast at that step (1 is +3h, 2 is +6h, 3 is +12h) for `visualizer.forecast_pin_minutes`; `{"index": 0}` (Now) lets it step by itself again. Answers JSON, `{"ok": true, "step": {...}}`, the step as in `/api/live`'s `visualizer.step` (with `pinned`, `pinnedIndex` and `pinSecondsLeft`). A 400 with a JSON `reason` of `invalid` for a step the visualizer doesn't have, a 409 with `no_steps` when the visualizer running has no steps. Picking another visualizer lets go of it |
 | `/display/on`, `/display/off` | Turn the Micro on or off |
 | `/locate/<pixel>` | Pulse one pixel white, once (about a second); the other pixels keep animating, the pixel returns to its own look, and the request returns when the pulse is over. A second locate of the same pixel takes over. Ignored by Rainbow and Chase and for hidden pixels |
 | `/led/init_sequence/play` | Play the startup sequence (`led.init_sequence`) once now, whether or not the startup sequence is switched on. Returns at once |
 | `/fetch` | Fetch METARs now. The request waits until done. If a fetch is already running (the regular one, a retry or a new airport's) it waits up to 20 seconds for it first, so the whole call can take up to about 80 seconds. If that fetch is still running after 20 seconds the answer is HTTP 503 (`A METAR fetch is already running; try again in a moment`) and nothing is fetched. If the fetch fails with an unexpected error the answer is HTTP 500 with the reason (`The METAR fetch failed: ...`). If aviationweather.gov simply does not answer, the answer is still 200, the old data stays and the fetch is tried again after a minute |
 
-Except skip and unskip, these return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.
+Except skip, unskip and `/api/forecast-step`, these return a web page; ignore the body. Use the visualizer's `id` in scripts, since numbers shift when new visualizers are added.
 
 ```sh
 curl http://metarmap.local/brightness/0.25
 curl http://metarmap.local/visualizer/wind
 curl http://metarmap.local/locate/5
+curl -X POST -H 'Content-Type: application/json' -d '{"index": 2}' http://metarmap.local/api/forecast-step   # hold the forecast at +6h
 ```
 
 ### Changing saved settings (login needed)
